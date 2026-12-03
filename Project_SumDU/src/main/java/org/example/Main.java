@@ -53,6 +53,24 @@ public class Main {
                     }
                     break;
                 case 4:
+                    AudioBook newAudioBook = createAudioBook(scanner);
+                    if (newAudioBook != null) {
+                        books.add(newAudioBook);
+                        System.out.println("Нову аудіо книгу додано!");
+                    } else {
+                        System.out.println("Неправильно введено дані для нової аудіо книги");
+                    }
+                    break;
+                case 5:
+                    Comics newComics = createComics(scanner);
+                    if (newComics != null) {
+                        books.add(newComics);
+                        System.out.println("Новий комікс додано!");
+                    } else {
+                        System.out.println("Неправильно введено дані для нового коміксу");
+                    }
+                    break;
+                case 6:
                     if (printBooks(books) == false) {
                         System.out.println("Книг немає");
                     }
@@ -77,7 +95,9 @@ public class Main {
                         "1 - Додати нову книгу\n" +
                         "2 - Додати нову електронну книгу\n" +
                         "3 - Додати нову паперову книгу\n" +
-                        "4 - Вивести інформацію про всі книги\n" +
+                        "4 - Додати нову паперову книгу\n" +
+                        "5 - Додати нову паперову книгу\n" +
+                        "6 - Вивести інформацію про всі книги\n" +
                         "0 - Завершити роботу"
         );
     }
@@ -152,6 +172,44 @@ public class Main {
         try{
             PaperBook newPaperBook = new PaperBook(base.getTitle(), base.getAuthor(), base.getPublicationYear(), base.getPrice(), num_of_pages);
             return newPaperBook;
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    private static AudioBook createAudioBook(Scanner scanner){
+        Book base = createBook(scanner);
+        if (base == null){
+            return null;
+        }
+        int duration;
+        System.out.println("Введіть тривалість аудіокниги: ");
+        try {
+            duration = scanner.nextInt();
+        } catch (InputMismatchException e) {
+            scanner.next();
+            return null;
+        }
+        String reader;
+        reader = scanner.nextLine();
+        try{
+            AudioBook newAudioBook = new AudioBook(base.getTitle(), base.getAuthor(), base.getPublicationYear(), base.getPrice(), duration, reader);
+            return newAudioBook;
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    private static Comics createComics(Scanner scanner){
+        Book base = createBook(scanner);
+        if (base == null){
+            return null;
+        }
+        String illustrator;
+        illustrator = scanner.nextLine();
+        try{
+            Comics newComics = new Comics(base.getTitle(), base.getAuthor(), base.getPublicationYear(), base.getPrice(), illustrator);
+            return newComics;
         } catch (IllegalArgumentException e) {
             return null;
         }
