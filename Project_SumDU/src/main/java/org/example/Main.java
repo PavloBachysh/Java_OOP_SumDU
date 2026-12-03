@@ -95,8 +95,8 @@ public class Main {
                         "1 - Додати нову книгу\n" +
                         "2 - Додати нову електронну книгу\n" +
                         "3 - Додати нову паперову книгу\n" +
-                        "4 - Додати нову паперову книгу\n" +
-                        "5 - Додати нову паперову книгу\n" +
+                        "4 - Додати нову аудіо книгу\n" +
+                        "5 - Додати новий комікс\n" +
                         "6 - Вивести інформацію про всі книги\n" +
                         "0 - Завершити роботу"
         );
@@ -190,8 +190,9 @@ public class Main {
             scanner.next();
             return null;
         }
+        System.out.println("Введіть хто озвучував: ");
         String reader;
-        reader = scanner.nextLine();
+        reader = scanner.next();
         try{
             AudioBook newAudioBook = new AudioBook(base.getTitle(), base.getAuthor(), base.getPublicationYear(), base.getPrice(), duration, reader);
             return newAudioBook;
@@ -205,8 +206,9 @@ public class Main {
         if (base == null){
             return null;
         }
+        System.out.println("Введіть ілюстратора: ");
         String illustrator;
-        illustrator = scanner.nextLine();
+        illustrator = scanner.next();
         try{
             Comics newComics = new Comics(base.getTitle(), base.getAuthor(), base.getPublicationYear(), base.getPrice(), illustrator);
             return newComics;
