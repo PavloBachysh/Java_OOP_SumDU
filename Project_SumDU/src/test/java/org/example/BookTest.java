@@ -84,4 +84,31 @@ public class BookTest {
         Assertions.assertDoesNotThrow(() -> {book.setTitle("Book");});
     }
 
+    @Test
+    public void exeptionOnCreateAudioBookDurationTest(){
+        Exception e = Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            new AudioBook(book.getTitle(), book.getAuthor(), book.getPublicationYear(), book.getPrice(), -100, "Reader");
+        });
+        Assertions.assertEquals("Тривалість має бути невід'ємною", e.getMessage());
+    }
+
+    @Test
+    public void exeptionOnCreateAudioBookReaderTest(){
+        String reader = "   I   ";
+        Exception e = Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            new AudioBook(book.getTitle(), book.getAuthor(), book.getPublicationYear(), book.getPrice(), 150, reader);
+        });
+        Assertions.assertEquals("Читач має бути від 3 до 60 літер (без пропусків на початку та в кінці), ви вказали " + reader.trim().length(), e.getMessage());
+    }
+
+    @Test
+    public void exeptionOnSetIllustratorTest(){
+        String newIllustrator = "           Me                  ";
+        Exception e = Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            Comics c = new Comics(book.getTitle(), book.getAuthor(), book.getPublicationYear(), book.getPrice(), "Illustrator");
+            c.setIllustrator(newIllustrator);
+        });
+        Assertions.assertEquals("Ілюстратор має бути від 3 до 60 літер (без пропусків на початку та в кінці), ви вказали " + newIllustrator.trim().length(), e.getMessage());
+    }
+
 }
