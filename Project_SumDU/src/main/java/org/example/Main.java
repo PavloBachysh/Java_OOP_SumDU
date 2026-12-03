@@ -1,11 +1,239 @@
 package org.example;
+import java.util.ArrayList;
+import java.util.InputMismatchException;
+import java.util.Scanner;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+/**
+ * Головнйи клас програми
+ */
 public class Main {
+    /**
+     * Драйвер програми
+     */
     static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.println("Hello world!");
+        ArrayList<Book> books = new ArrayList<Book>();
+        Scanner scanner = new Scanner(System.in);
+        int command;
+        while (true) {
+            printMenu();
+            try {
+                command = scanner.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Введені некоректні дані, введіть одне з запропонованих чисел");
+                scanner.next();
+                continue;
+            }
+            scanner.nextLine();
+            switch (command) {
+                case 1:
+                    Book newBook = createBook(scanner);
+                    if (newBook != null) {
+                        books.add(newBook);
+                        System.out.println("Нову книгу додано!");
+                    } else {
+                        System.out.println("Неправильно введено дані для нової книги");
+                    }
+                    break;
+                case 2:
+                    EBook newEBook = createEBook(scanner);
+                    if (newEBook != null) {
+                        books.add(newEBook);
+                        System.out.println("Нову електронну книгу додано!");
+                    } else {
+                        System.out.println("Неправильно введено дані для нової електронної книги");
+                    }
+                    break;
+                case 3:
+                    PaperBook newPaperBook = createPaperBook(scanner);
+                    if (newPaperBook != null) {
+                        books.add(newPaperBook);
+                        System.out.println("Нову паперову книгу додано!");
+                    } else {
+                        System.out.println("Неправильно введено дані для нової папепрової книги");
+                    }
+                    break;
+                case 4:
+                    AudioBook newAudioBook = createAudioBook(scanner);
+                    if (newAudioBook != null) {
+                        books.add(newAudioBook);
+                        System.out.println("Нову аудіо книгу додано!");
+                    } else {
+                        System.out.println("Неправильно введено дані для нової аудіо книги");
+                    }
+                    break;
+                case 5:
+                    Comics newComics = createComics(scanner);
+                    if (newComics != null) {
+                        books.add(newComics);
+                        System.out.println("Новий комікс додано!");
+                    } else {
+                        System.out.println("Неправильно введено дані для нового коміксу");
+                    }
+                    break;
+                case 6:
+                    if (printBooks(books) == false) {
+                        System.out.println("Книг немає");
+                    }
+                    break;
+                case 0:
+                    System.out.println("Завершення роботи");
+                    return;
+                default:
+                    System.out.println("Даної команди не існує");
+                    break;
+            }
+        }
+
     }
+
+    /**
+     * Вивід тексту меню винесений окремим методом
+     */
+    private static void printMenu() {
+        System.out.println(
+                "Виберіть команду: \n" +
+                        "1 - Додати нову книгу\n" +
+                        "2 - Додати нову електронну книгу\n" +
+                        "3 - Додати нову паперову книгу\n" +
+                        "4 - Додати нову аудіо книгу\n" +
+                        "5 - Додати новий комікс\n" +
+                        "6 - Вивести інформацію про всі книги\n" +
+                        "0 - Завершити роботу"
+        );
+    }
+
+    /**
+     * Метод створення нового обє'кту книги <b>Book</b>
+     *
+     * @param scanner - сканер (для введення)
+     * @return <b>Book</b>
+     */
+    private static Book createBook(Scanner scanner) {
+        String title;
+        String author;
+        int publication_year;
+        float price;
+        System.out.println("Введіть назву: ");
+        title = scanner.nextLine();
+        System.out.println("Введіть автора: ");
+        author = scanner.nextLine();
+        System.out.println("Введіть рік написання: ");
+        try {
+            publication_year = scanner.nextInt();
+        } catch (InputMismatchException e) {
+            scanner.next();
+            return null;
+        }
+        System.out.println("Введіть ціну: ");
+        try {
+            price = scanner.nextFloat();
+        } catch (InputMismatchException e) {
+            scanner.next();
+            return null;
+        }
+        try {
+            Book newBook = new Book(title, author, publication_year, price);
+            return newBook;
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    private static EBook createEBook(Scanner scanner){
+        Book base = createBook(scanner);
+        scanner.nextLine();
+        if (base == null){
+            return null;
+        }
+        String link;
+        System.out.println("Введіть посилання на книгу: ");
+        link = scanner.nextLine();
+        try{
+            EBook newEBook = new EBook(base.getTitle(), base.getAuthor(), base.getPublicationYear(), base.getPrice(), link);
+            return newEBook;
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    private static PaperBook createPaperBook(Scanner scanner){
+        Book base = createBook(scanner);
+        if (base == null){
+            return null;
+        }
+        int num_of_pages;
+        System.out.println("Введіть кількість сторінок: ");
+        try {
+            num_of_pages = scanner.nextInt();
+        } catch (InputMismatchException e) {
+            scanner.next();
+            return null;
+        }
+        try{
+            PaperBook newPaperBook = new PaperBook(base.getTitle(), base.getAuthor(), base.getPublicationYear(), base.getPrice(), num_of_pages);
+            return newPaperBook;
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    private static AudioBook createAudioBook(Scanner scanner){
+        Book base = createBook(scanner);
+        if (base == null){
+            return null;
+        }
+        int duration;
+        System.out.println("Введіть тривалість аудіокниги: ");
+        try {
+            duration = scanner.nextInt();
+        } catch (InputMismatchException e) {
+            scanner.next();
+            return null;
+        }
+        System.out.println("Введіть хто озвучував: ");
+        String reader;
+        reader = scanner.next();
+        try{
+            AudioBook newAudioBook = new AudioBook(base.getTitle(), base.getAuthor(), base.getPublicationYear(), base.getPrice(), duration, reader);
+            return newAudioBook;
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    private static Comics createComics(Scanner scanner){
+        Book base = createBook(scanner);
+        if (base == null){
+            return null;
+        }
+        System.out.println("Введіть ілюстратора: ");
+        String illustrator;
+        illustrator = scanner.next();
+        try{
+            Comics newComics = new Comics(base.getTitle(), base.getAuthor(), base.getPublicationYear(), base.getPrice(), illustrator);
+            return newComics;
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    /**
+     * Метод виведення всіх книг списку
+     * @param books - список книг (ArrayList<Book>)
+     * @return true - список не пустий, false - пустий список
+     */
+    private static boolean printBooks(ArrayList<Book> books){
+        if (!books.isEmpty()){
+            int i = 0;
+            System.out.println("Всі книги:");
+            for (Book book : books){
+                i++;
+                System.out.println(i + ": " + book.toString());
+            }
+            System.out.println();
+            return true;
+        }
+        return false;
+    }
+
 }
