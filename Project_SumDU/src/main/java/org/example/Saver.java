@@ -1,0 +1,44 @@
+package org.example;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.reflect.TypeToken;
+
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.lang.reflect.Type;
+import java.util.ArrayList;
+
+public class Saver {
+
+    public static void saveToJson(ArrayList<Book> books, String fileName) {
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+        try {
+            FileWriter writer = new FileWriter(fileName);
+            gson.toJson(books, writer);
+            writer.close(); }
+        catch (IOException e) {
+            System.out.println("Помилка запису: " + e.getMessage()); }
+    }
+
+    public static ArrayList<Book> loadFromJson(String fileName) {
+        Gson gson = new Gson();
+        ArrayList<Book> books = new ArrayList<Book>();
+        try {
+            FileReader reader = new FileReader(fileName);
+            Type listType = new TypeToken<ArrayList<Book>>() {}.getType();
+            books = gson.fromJson(reader, listType);
+            reader.close();
+            if (books == null) {
+                books = new ArrayList<Book>(); }
+        }
+        catch (IOException e) {
+            System.out.println("Помилка читання: " + e.getMessage());
+        }
+        catch (Exception e) {
+            System.out.println("Помилка обробки JSON: " + e.getMessage());
+        }
+        return books;
+    }
+
+}
