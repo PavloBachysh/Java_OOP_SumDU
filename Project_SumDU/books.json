@@ -1,0 +1,24 @@
+[
+  {
+    "link": "sadsa.com",
+    "title": "іфіваіва",
+    "author": "ееееее",
+    "publication_year": 1999,
+    "price": 144.0
+  },
+  {
+    "title": "Book",
+    "author": "Meee",
+    "publication_year": 2021,
+    "price": 123.0
+  },
+  {
+    "duration": 210,
+    "reader": "Pasha",
+    "isPlaying": false,
+    "title": "dffdfddf",
+    "author": "wewe",
+    "publication_year": 2001,
+    "price": 123.0
+  }
+]

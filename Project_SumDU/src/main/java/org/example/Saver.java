@@ -16,7 +16,8 @@ public class Saver {
         try {
             FileWriter writer = new FileWriter(fileName);
             gson.toJson(books, writer);
-            writer.close(); }
+            writer.close();
+            System.out.println("Збережено успішно"); }
         catch (IOException e) {
             System.out.println("Помилка запису: " + e.getMessage()); }
     }
@@ -31,6 +32,7 @@ public class Saver {
             reader.close();
             if (books == null) {
                 books = new ArrayList<Book>(); }
+            System.out.println("Завантажено успішно");
         }
         catch (IOException e) {
             System.out.println("Помилка читання: " + e.getMessage());
