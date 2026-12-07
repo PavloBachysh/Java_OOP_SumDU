@@ -1,4 +1,4 @@
-[7
+[
   {
     "title": "Book",
     "author": "Pasha",
@@ -39,5 +39,13 @@
     "publication_year": 1999,
     "price": 100.0,
     "type": "Comics"
+  },
+  {
+    "link": "javaguide.com",
+    "title": "Java Guide",
+    "author": "Anonim",
+    "publication_year": 2022,
+    "price": 250.0,
+    "type": "EBook"
   }
 ]

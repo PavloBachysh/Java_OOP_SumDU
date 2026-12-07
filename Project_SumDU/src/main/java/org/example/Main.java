@@ -13,6 +13,7 @@ public class Main {
     static void main() {
         ArrayList<Book> books = new ArrayList<Book>();
         Scanner scanner = new Scanner(System.in);
+        books = Saver.loadFromJson("books.json");
         int command;
         while (true) {
             printMenu();
@@ -70,18 +71,13 @@ public class Main {
                         System.out.println("Неправильно введено дані для нового коміксу");
                     }
                     break;
-                case 7:
+                case 6:
                     if (printBooks(books) == false) {
                         System.out.println("Книг немає");
                     }
                     break;
-                case 8:
-                    books.addAll(Saver.loadFromJson("books.json"));
-                    break;
-                case 9:
-                    Saver.saveToJson(books, "books.json");
-                    break;
                 case 0:
+                    Saver.saveToJson(books, "books.json");
                     System.out.println("Завершення роботи");
                     return;
                 default:
@@ -103,9 +99,7 @@ public class Main {
                         "3 - Додати нову паперову книгу\n" +
                         "4 - Додати нову аудіо книгу\n" +
                         "5 - Додати новий комікс\n" +
-                        "7 - Вивести інформацію про всі книги\n" +
-                        "8 - Завантажити книги з файлу book.json\n" +
-                        "9 - Зберегти книги в файл book.json\n" +
+                        "6 - Вивести інформацію про всі книги\n" +
                         "0 - Завершити роботу"
         );
     }
