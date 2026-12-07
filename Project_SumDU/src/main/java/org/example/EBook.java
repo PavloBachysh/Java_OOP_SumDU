@@ -10,11 +10,13 @@ public class EBook extends Book{
         } else{
             this.link = link;
         }
+        this.type = "EBook";
     }
 
     public EBook(EBook ebook) {
         super(ebook);
         this.link = ebook.link;
+        this.type = "EBook";
     }
 
     public String getLink() {return link;}

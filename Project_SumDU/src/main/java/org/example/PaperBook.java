@@ -9,11 +9,13 @@ public class PaperBook extends Book{
         } else{
             this.num_of_pages = num_of_pages;
         }
+        this.type = "PaperBook";
     }
 
     public PaperBook(PaperBook paperBook) {
         super(paperBook);
         this.num_of_pages = paperBook.num_of_pages;
+        this.type = "PaperBook";
     }
 
     public int getNum_of_pages() {return num_of_pages;}

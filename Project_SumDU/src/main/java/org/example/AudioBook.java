@@ -18,6 +18,7 @@ public class AudioBook extends Book{
             this.reader = reader;
         }
         isPlaying = false;
+        this.type = "AudioBook";
     }
 
     public AudioBook(AudioBook ab){
@@ -25,6 +26,7 @@ public class AudioBook extends Book{
         this.duration = ab.duration;
         this.reader = ab.reader;
         isPlaying = false;
+        this.type = "AudioBook";
     }
 
     public int getDuration() {

@@ -1,24 +1,43 @@
-[
-  {
-    "link": "sadsa.com",
-    "title": "іфіваіва",
-    "author": "ееееее",
-    "publication_year": 1999,
-    "price": 144.0
-  },
+[7
   {
     "title": "Book",
-    "author": "Meee",
-    "publication_year": 2021,
-    "price": 123.0
+    "author": "Pasha",
+    "publication_year": 2001,
+    "price": 125.0,
+    "type": "Book"
   },
   {
-    "duration": 210,
-    "reader": "Pasha",
+    "link": "pavlo.com",
+    "title": "EBook",
+    "author": "Pavlo",
+    "publication_year": 2021,
+    "price": 235.0,
+    "type": "EBook"
+  },
+  {
+    "num_of_pages": 312,
+    "title": "PaperBook",
+    "author": "Anonim",
+    "publication_year": 1865,
+    "price": 3400.0,
+    "type": "PaperBook"
+  },
+  {
+    "duration": 163,
+    "reader": "InterviewerVoice",
     "isPlaying": false,
-    "title": "dffdfddf",
-    "author": "wewe",
-    "publication_year": 2001,
-    "price": 123.0
+    "title": "AudioBook",
+    "author": "Interviewer",
+    "publication_year": 2024,
+    "price": 50.0,
+    "type": "AudioBook"
+  },
+  {
+    "illustrator": "IDontKnow",
+    "title": "Comics",
+    "author": "Marvel",
+    "publication_year": 1999,
+    "price": 100.0,
+    "type": "Comics"
   }
 ]

@@ -10,11 +10,13 @@ public class Comics extends Book{
         } else {
             this.illustrator = illustrator;
         }
+        this.type = "Comics";
     }
 
     public Comics(Comics c){
         super(c);
         this.illustrator = c.illustrator;
+        this.type = "Comics";
     }
 
     public String getIllustrator(){

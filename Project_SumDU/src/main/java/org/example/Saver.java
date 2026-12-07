@@ -1,6 +1,5 @@
 package org.example;
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
+import com.google.gson.*;
 import com.google.gson.reflect.TypeToken;
 
 import java.io.FileReader;
@@ -27,12 +26,36 @@ public class Saver {
         ArrayList<Book> books = new ArrayList<Book>();
         try {
             FileReader reader = new FileReader(fileName);
-            Type listType = new TypeToken<ArrayList<Book>>() {}.getType();
-            books = gson.fromJson(reader, listType);
+            JsonArray jsonArray = JsonParser.parseReader(reader).getAsJsonArray();
+            for (JsonElement el : jsonArray){
+                JsonObject jsonObject = el.getAsJsonObject();
+                String typeStr = jsonObject.get("type").getAsString();
+                Type type;
+                switch (typeStr){
+                    case "Book":
+                        type = Book.class;
+                        break;
+                    case "EBook":
+                        type = EBook.class;
+                        break;
+                    case "PaperBook":
+                        type = PaperBook.class;
+                        break;
+                    case "AudioBook":
+                        type = AudioBook.class;
+                        break;
+                    case "Comics":
+                        type = Comics.class;
+                        break;
+                    default:
+                        type = Book.class;
+                        break;
+                }
+                books.add(gson.fromJson(jsonObject, type));
+            }
             reader.close();
-            if (books == null) {
-                books = new ArrayList<Book>(); }
             System.out.println("Завантажено успішно");
+
         }
         catch (IOException e) {
             System.out.println("Помилка читання: " + e.getMessage());
@@ -42,5 +65,6 @@ public class Saver {
         }
         return books;
     }
+
 
 }

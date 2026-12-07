@@ -16,6 +16,7 @@ public class Book {
     protected int publication_year;
     /**Ціна книги*/
     protected float price;
+    protected String type;
 
 
     /**
@@ -47,6 +48,7 @@ public class Book {
         } else {
             this.price = price;
         }
+        this.type = "Book";
 
     }
 
@@ -59,6 +61,7 @@ public class Book {
         this.author = book.author;
         this.publication_year = book.publication_year;
         this.price = book.price;
+        this.type = "Book";
     }
 
     public String getTitle(){
@@ -71,7 +74,7 @@ public class Book {
         return publication_year;
     }
     public float getPrice() {return price;}
-
+    public String getType() { return type; }
 
     public void setTitle(String title){
         if (title.trim().length() == 0){
