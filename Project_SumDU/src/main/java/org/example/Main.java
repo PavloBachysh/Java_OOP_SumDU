@@ -112,8 +112,8 @@ public class Main {
     private static void printFilter() {
         System.out.println(
                 "Виберіть команду: \n" +
-                        "1 - Не дорожче за ...\n" +
-                        "2 - Фільтр2\n" +
+                        "1 - Не дорожче за ...грн\n" +
+                        "2 - Не старіша за ...рік\n" +
                         "3 - Фільтр3\n" +
                         "0 - Назад"
         );
@@ -134,7 +134,13 @@ public class Main {
                 }
                 break;
             case 2:
-                ////
+                System.out.println("Введіть рік найстарішої книги яку б ви купили");
+                int year = inputInt(scanner);
+                resBooks = afterYear(curBooks, year);
+                System.out.println("Книги випущені не раніше заданого року");
+                if (printBooks(resBooks) == false) {
+                    System.out.println("Книг за заданим критерієм немає");
+                }
                 break;
             case 3:
                 ////
@@ -151,6 +157,17 @@ public class Main {
         ArrayList<Book> result = new ArrayList<Book>();
         for (Book book : books){
             if (money >= book.getPrice()){
+                result.add(book);
+            }
+
+        }
+        return result;
+    }
+
+    private static ArrayList<Book> afterYear(ArrayList<Book> books, int year){
+        ArrayList<Book> result = new ArrayList<Book>();
+        for (Book book : books){
+            if (year <= book.getPublicationYear()){
                 result.add(book);
             }
 
