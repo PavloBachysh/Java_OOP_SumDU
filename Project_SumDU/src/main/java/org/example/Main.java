@@ -114,7 +114,8 @@ public class Main {
                 "Виберіть команду: \n" +
                         "1 - Не дорожче за ...грн\n" +
                         "2 - Не старіша за ...рік\n" +
-                        "3 - Фільтр3\n" +
+                        "3 - Фізична версія\n" +
+                        "4 - Електронна версія\n" +
                         "0 - Назад"
         );
     }
@@ -143,7 +144,18 @@ public class Main {
                 }
                 break;
             case 3:
-                ////
+                resBooks = physicalBooks(curBooks);
+                System.out.println("Всі фізичні версії книг");
+                if (printBooks(resBooks) == false) {
+                    System.out.println("Книг за заданим критерієм немає");
+                }
+                break;
+            case 4:
+                resBooks = electronicalBooks(curBooks);
+                System.out.println("Всі електронні версії книг");
+                if (printBooks(resBooks) == false) {
+                    System.out.println("Книг за заданим критерієм немає");
+                }
                 break;
             case 0:
                 return;
@@ -168,6 +180,28 @@ public class Main {
         ArrayList<Book> result = new ArrayList<Book>();
         for (Book book : books){
             if (year <= book.getPublicationYear()){
+                result.add(book);
+            }
+
+        }
+        return result;
+    }
+
+    private static ArrayList<Book> physicalBooks(ArrayList<Book> books){
+        ArrayList<Book> result = new ArrayList<Book>();
+        for (Book book : books){
+            if (book.getType().equals("Book") || book.getType().equals("Comics") || book.getType().equals("PaperBook")){
+                result.add(book);
+            }
+
+        }
+        return result;
+    }
+
+    private static ArrayList<Book> electronicalBooks(ArrayList<Book> books){
+        ArrayList<Book> result = new ArrayList<Book>();
+        for (Book book : books){
+            if (book.getType().equals("EBook") || book.getType().equals("AudioBook")){
                 result.add(book);
             }
 
