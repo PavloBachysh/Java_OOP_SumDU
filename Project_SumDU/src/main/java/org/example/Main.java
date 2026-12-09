@@ -72,6 +72,7 @@ public class Main {
                     }
                     break;
                 case 6:
+                    System.out.println("Всі книги:");
                     if (printBooks(books) == false) {
                         System.out.println("Книг немає");
                     }
@@ -111,7 +112,7 @@ public class Main {
     private static void printFilter() {
         System.out.println(
                 "Виберіть команду: \n" +
-                        "1 - ФІльтр1\n" +
+                        "1 - Не дорожче за ...\n" +
                         "2 - Фільтр2\n" +
                         "3 - Фільтр3\n" +
                         "0 - Назад"
@@ -124,7 +125,13 @@ public class Main {
         int command = inputInt(scanner);
         switch (command){
             case 1:
-                resBooks = affordable(curBooks, 0);
+                System.out.println("Введіть суму грошей, в межах якої ви шукаєте книгу");
+                float money = inputFloat(scanner);
+                resBooks = affordable(curBooks, money);
+                System.out.println("Книги, на які у вас вистачить грошей:");
+                if (printBooks(resBooks) == false) {
+                    System.out.println("Книг за заданим критерієм немає");
+                }
                 break;
             case 2:
                 ////
@@ -305,7 +312,6 @@ public class Main {
     private static boolean printBooks(ArrayList<Book> books){
         if (!books.isEmpty()){
             int i = 0;
-            System.out.println("Всі книги:");
             for (Book book : books){
                 i++;
                 System.out.println(i + ": " + book.toString());
