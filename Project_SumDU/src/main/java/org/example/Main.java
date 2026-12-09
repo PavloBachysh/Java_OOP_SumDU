@@ -76,6 +76,9 @@ public class Main {
                         System.out.println("Книг немає");
                     }
                     break;
+                case 9:
+                    filter(scanner, books);
+                    break;
                 case 0:
                     Saver.saveToJson(books, "books.json");
                     System.out.println("Завершення роботи");
@@ -100,9 +103,84 @@ public class Main {
                         "4 - Додати нову аудіо книгу\n" +
                         "5 - Додати новий комікс\n" +
                         "6 - Вивести інформацію про всі книги\n" +
+                        "9 - Пошук книг за критерієм\n" +
                         "0 - Завершити роботу"
         );
     }
+
+    private static void printFilter() {
+        System.out.println(
+                "Виберіть команду: \n" +
+                        "1 - ФІльтр1\n" +
+                        "2 - Фільтр2\n" +
+                        "3 - Фільтр3\n" +
+                        "0 - Назад"
+        );
+    }
+
+    private static void filter(Scanner scanner, ArrayList<Book> curBooks){
+        ArrayList<Book> resBooks = new ArrayList<Book>();
+        printFilter();
+        int command = inputInt(scanner);
+        switch (command){
+            case 1:
+                resBooks = affordable(curBooks, 0);
+                break;
+            case 2:
+                ////
+                break;
+            case 3:
+                ////
+                break;
+            case 0:
+                return;
+            default:
+                System.out.println("Даної команди не існує");
+                break;
+        }
+    }
+
+    private static ArrayList<Book> affordable(ArrayList<Book> books, float money){
+        ArrayList<Book> result = new ArrayList<Book>();
+        for (Book book : books){
+            if (money >= book.getPrice()){
+                result.add(book);
+            }
+
+        }
+        return result;
+    }
+
+    private static int inputInt(Scanner scanner){
+        int toReturn;
+        while(true){
+            try {
+                toReturn = scanner.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Введені некоректні дані, введіть ціле число");
+                scanner.next();
+                continue;
+            }
+            break;
+        }
+        return toReturn;
+    }
+
+    private static float inputFloat(Scanner scanner){
+        float toReturn;
+        while(true){
+            try {
+                toReturn = scanner.nextFloat();
+            } catch (InputMismatchException e) {
+                System.out.println("Введені некоректні дані, введіть дійсне число");
+                scanner.next();
+                continue;
+            }
+            break;
+        }
+        return toReturn;
+    }
+
 
     /**
      * Метод створення нового обє'кту книги <b>Book</b>
