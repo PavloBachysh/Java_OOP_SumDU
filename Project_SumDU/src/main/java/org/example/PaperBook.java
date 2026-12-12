@@ -1,6 +1,7 @@
 package org.example;
 public class PaperBook extends Book{
     private int num_of_pages;
+    private static int countPB = 0;
 
     public PaperBook(String title, String author, int publication_year, float price, int num_of_pages) {
         super(title, author, publication_year, price);
@@ -10,13 +11,17 @@ public class PaperBook extends Book{
             this.num_of_pages = num_of_pages;
         }
         this.type = "PaperBook";
+        countPB++;
     }
 
     public PaperBook(PaperBook paperBook) {
         super(paperBook);
         this.num_of_pages = paperBook.num_of_pages;
         this.type = "PaperBook";
+        countPB++;
     }
+
+    public static int getCountPB() { return countPB; }
 
     public int getNum_of_pages() {return num_of_pages;}
 

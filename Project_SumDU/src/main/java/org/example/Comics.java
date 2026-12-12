@@ -2,6 +2,7 @@ package org.example;
 
 public class Comics extends Book{
     private String illustrator;
+    private static int countC = 0;
 
     public Comics(String title, String author, int publication_year, float price, String illustrator){
         super(title, author, publication_year, price);
@@ -11,13 +12,17 @@ public class Comics extends Book{
             this.illustrator = illustrator;
         }
         this.type = "Comics";
+        countC++;
     }
 
     public Comics(Comics c){
         super(c);
         this.illustrator = c.illustrator;
         this.type = "Comics";
+        countC++;
     }
+
+    public static int getCountC() { return countC; }
 
     public String getIllustrator(){
         return illustrator;

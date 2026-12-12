@@ -13,6 +13,7 @@ public class Main {
     static void main() {
         ArrayList<Book> books = new ArrayList<Book>();
         Scanner scanner = new Scanner(System.in);
+        Library lib = new Library("First Library");
         books = Saver.loadFromJson("books.json");
         int command;
         while (true) {
@@ -27,45 +28,45 @@ public class Main {
             scanner.nextLine();
             switch (command) {
                 case 1:
-                    Book newBook = createBook(scanner);
+                    Book newBook = lib.createBook(scanner);
                     if (newBook != null) {
-                        books.add(newBook);
+                        lib.addNewBook(newBook, 1);
                         System.out.println("Нову книгу додано!");
                     } else {
                         System.out.println("Неправильно введено дані для нової книги");
                     }
                     break;
                 case 2:
-                    EBook newEBook = createEBook(scanner);
+                    EBook newEBook = lib.createEBook(scanner);
                     if (newEBook != null) {
-                        books.add(newEBook);
+                        lib.addNewBook(newEBook, 1);
                         System.out.println("Нову електронну книгу додано!");
                     } else {
                         System.out.println("Неправильно введено дані для нової електронної книги");
                     }
                     break;
                 case 3:
-                    PaperBook newPaperBook = createPaperBook(scanner);
+                    PaperBook newPaperBook = lib.createPaperBook(scanner);
                     if (newPaperBook != null) {
-                        books.add(newPaperBook);
+                        lib.addNewBook(newPaperBook, 1);
                         System.out.println("Нову паперову книгу додано!");
                     } else {
                         System.out.println("Неправильно введено дані для нової папепрової книги");
                     }
                     break;
                 case 4:
-                    AudioBook newAudioBook = createAudioBook(scanner);
+                    AudioBook newAudioBook = lib.createAudioBook(scanner);
                     if (newAudioBook != null) {
-                        books.add(newAudioBook);
+                        lib.addNewBook(newAudioBook, 1);
                         System.out.println("Нову аудіо книгу додано!");
                     } else {
                         System.out.println("Неправильно введено дані для нової аудіо книги");
                     }
                     break;
                 case 5:
-                    Comics newComics = createComics(scanner);
+                    Comics newComics = lib.createComics(scanner);
                     if (newComics != null) {
-                        books.add(newComics);
+                        lib.addNewBook(newComics, 1);
                         System.out.println("Новий комікс додано!");
                     } else {
                         System.out.println("Неправильно введено дані для нового коміксу");
@@ -73,7 +74,7 @@ public class Main {
                     break;
                 case 6:
                     System.out.println("Всі книги:");
-                    if (printBooks(books) == false) {
+                    if (lib.printAllBooks() == false) {
                         System.out.println("Книг немає");
                     }
                     break;
@@ -126,37 +127,37 @@ public class Main {
         int command = inputInt(scanner);
         switch (command){
             case 1:
-                System.out.println("Введіть суму грошей, в межах якої ви шукаєте книгу");
-                float money = inputFloat(scanner);
-                resBooks = affordable(curBooks, money);
-                System.out.println("Книги, на які у вас вистачить грошей:");
-                if (printBooks(resBooks) == false) {
-                    System.out.println("Книг за заданим критерієм немає");
-                }
-                break;
+//                System.out.println("Введіть суму грошей, в межах якої ви шукаєте книгу");
+//                float money = inputFloat(scanner);
+//                resBooks = affordable(curBooks, money);
+//                System.out.println("Книги, на які у вас вистачить грошей:");
+//                if (printBooks(resBooks) == false) {
+//                    System.out.println("Книг за заданим критерієм немає");
+//                }
+//                break;
             case 2:
-                System.out.println("Введіть рік найстарішої книги яку б ви купили");
-                int year = inputInt(scanner);
-                resBooks = afterYear(curBooks, year);
-                System.out.println("Книги випущені не раніше заданого року");
-                if (printBooks(resBooks) == false) {
-                    System.out.println("Книг за заданим критерієм немає");
-                }
-                break;
+//                System.out.println("Введіть рік найстарішої книги яку б ви купили");
+//                int year = inputInt(scanner);
+//                resBooks = afterYear(curBooks, year);
+//                System.out.println("Книги випущені не раніше заданого року");
+//                if (printBooks(resBooks) == false) {
+//                    System.out.println("Книг за заданим критерієм немає");
+//                }
+//                break;
             case 3:
-                resBooks = physicalBooks(curBooks);
-                System.out.println("Всі фізичні версії книг");
-                if (printBooks(resBooks) == false) {
-                    System.out.println("Книг за заданим критерієм немає");
-                }
-                break;
+//                resBooks = physicalBooks(curBooks);
+//                System.out.println("Всі фізичні версії книг");
+//                if (printBooks(resBooks) == false) {
+//                    System.out.println("Книг за заданим критерієм немає");
+//                }
+//                break;
             case 4:
-                resBooks = electronicalBooks(curBooks);
-                System.out.println("Всі електронні версії книг");
-                if (printBooks(resBooks) == false) {
-                    System.out.println("Книг за заданим критерієм немає");
-                }
-                break;
+//                resBooks = electronicalBooks(curBooks);
+//                System.out.println("Всі електронні версії книг");
+//                if (printBooks(resBooks) == false) {
+//                    System.out.println("Книг за заданим критерієм немає");
+//                }
+//                break;
             case 0:
                 return;
             default:
@@ -355,22 +356,5 @@ public class Main {
         }
     }
 
-    /**
-     * Метод виведення всіх книг списку
-     * @param books - список книг (ArrayList<Book>)
-     * @return true - список не пустий, false - пустий список
-     */
-    private static boolean printBooks(ArrayList<Book> books){
-        if (!books.isEmpty()){
-            int i = 0;
-            for (Book book : books){
-                i++;
-                System.out.println(i + ": " + book.toString());
-            }
-            System.out.println();
-            return true;
-        }
-        return false;
-    }
 
 }

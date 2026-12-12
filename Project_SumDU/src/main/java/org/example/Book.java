@@ -1,6 +1,4 @@
 package org.example;
-import java.util.ArrayList;
-import java.util.Date;
 
 /**
  * Клас <b>Book</b>
@@ -49,7 +47,6 @@ public class Book {
             this.price = price;
         }
         this.type = "Book";
-
     }
 
     /**

@@ -1,6 +1,7 @@
 package org.example;
 public class EBook extends Book{
     private String link;
+    private static int countEB = 0;
 
     public EBook(String title, String author, int publication_year, float price, String link) {
         super(title, author, publication_year, price);
@@ -11,13 +12,17 @@ public class EBook extends Book{
             this.link = link;
         }
         this.type = "EBook";
+        countEB++;
     }
 
     public EBook(EBook ebook) {
         super(ebook);
         this.link = ebook.link;
         this.type = "EBook";
+        countEB++;
     }
+
+    public static int getCountEB() { return countEB; }
 
     public String getLink() {return link;}
 
