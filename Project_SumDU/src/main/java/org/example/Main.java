@@ -11,10 +11,9 @@ public class Main {
      * Драйвер програми
      */
     static void main() {
-        ArrayList<Book> books = new ArrayList<Book>();
         Scanner scanner = new Scanner(System.in);
         Library lib = new Library("First Library");
-        books = Saver.loadFromJson("books.json");
+        lib.loadFromJson("books.json");
         int command;
         while (true) {
             printMenu();
@@ -79,10 +78,10 @@ public class Main {
                     }
                     break;
                 case 9:
-                    filter(scanner, books);
+                    //filter(scanner, books);
                     break;
                 case 0:
-                    Saver.saveToJson(books, "books.json");
+                    lib.saveToJson("books.json");
                     System.out.println("Завершення роботи");
                     return;
                 default:
