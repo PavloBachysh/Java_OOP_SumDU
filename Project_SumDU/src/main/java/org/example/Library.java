@@ -252,4 +252,141 @@ public class Library {
         return false;
     }
 
+
+    private void printFilter() {
+        System.out.println(
+                "Виберіть команду: \n" +
+                        "1 - Не дорожче за ...грн\n" +
+                        "2 - Не старіша за ...рік\n" +
+                        "3 - Фізична версія\n" +
+                        "4 - Електронна версія\n" +
+                        "0 - Назад"
+        );
+    }
+
+    public void filter(Scanner scanner){
+        ArrayList<Book> resBooks = new ArrayList<Book>();
+        printFilter();
+        int command = inputInt(scanner);
+        switch (command){
+            case 1:
+                System.out.println("Введіть суму грошей, в межах якої ви шукаєте книгу");
+                float money = inputFloat(scanner);
+                resBooks = affordable(money);
+                System.out.println("Книги, на які у вас вистачить грошей:");
+                if (printBooks(resBooks) == false) {
+                    System.out.println("Книг за заданим критерієм немає");
+                }
+                break;
+            case 2:
+                System.out.println("Введіть рік найстарішої книги яку б ви купили");
+                int year = inputInt(scanner);
+                resBooks = afterYear(year);
+                System.out.println("Книги випущені не раніше заданого року");
+                if (printBooks(resBooks) == false) {
+                    System.out.println("Книг за заданим критерієм немає");
+                }
+                break;
+            case 3:
+                resBooks = physicalBooks();
+                System.out.println("Всі фізичні версії книг");
+                if (printBooks(resBooks) == false) {
+                    System.out.println("Книг за заданим критерієм немає");
+                }
+                break;
+            case 4:
+                resBooks = electronicalBooks();
+                System.out.println("Всі електронні версії книг");
+                if (printBooks(resBooks) == false) {
+                    System.out.println("Книг за заданим критерієм немає");
+                }
+                break;
+            case 0:
+                return;
+            default:
+                System.out.println("Даної команди не існує");
+                break;
+        }
+    }
+
+
+
+    private ArrayList<Book> affordable(float money){
+        ArrayList<Book> result = new ArrayList<Book>();
+        for (Book book : books){
+            if (money >= book.getPrice()){
+                result.add(book);
+            }
+
+        }
+        return result;
+    }
+
+    private ArrayList<Book> afterYear(int year){
+        ArrayList<Book> result = new ArrayList<Book>();
+        for (Book book : books){
+            if (year <= book.getPublicationYear()){
+                result.add(book);
+            }
+
+        }
+        return result;
+    }
+
+    private ArrayList<Book> physicalBooks(){
+        ArrayList<Book> result = new ArrayList<Book>();
+        for (Book book : books){
+            if (book.getType().equals("Book") || book.getType().equals("Comics") || book.getType().equals("PaperBook")){
+                result.add(book);
+            }
+
+        }
+        return result;
+    }
+
+    private ArrayList<Book> electronicalBooks(){
+        ArrayList<Book> result = new ArrayList<Book>();
+        for (Book book : books){
+            if (book.getType().equals("EBook") || book.getType().equals("AudioBook")){
+                result.add(book);
+            }
+
+        }
+        return result;
+    }
+
+
+
+    private int inputInt(Scanner scanner){
+        int toReturn;
+        while(true){
+            try {
+                toReturn = scanner.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Введені некоректні дані, введіть ціле число");
+                scanner.next();
+                continue;
+            }
+            break;
+        }
+        return toReturn;
+    }
+
+    private float inputFloat(Scanner scanner){
+        float toReturn;
+        while(true){
+            try {
+                toReturn = scanner.nextFloat();
+            } catch (InputMismatchException e) {
+                System.out.println("Введені некоректні дані, введіть дійсне число");
+                scanner.next();
+                continue;
+            }
+            break;
+        }
+        return toReturn;
+    }
+
+
+
 }
