@@ -47,5 +47,23 @@
     "publication_year": 2022,
     "price": 250.0,
     "type": "EBook"
+  },
+  {
+    "duration": 112,
+    "reader": "NewSuperReader",
+    "isPlaying": false,
+    "title": "NewCoolAudioBook",
+    "author": "NewCoolAuthor",
+    "publication_year": 2026,
+    "price": 500.0,
+    "type": "AudioBook"
+  },
+  {
+    "link": "Supercoolsite.com",
+    "title": "SuperCoolEBook",
+    "author": "SuperCoolEBook",
+    "publication_year": 2026,
+    "price": 1250.0,
+    "type": "EBook"
   }
 ]

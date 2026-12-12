@@ -4,6 +4,7 @@ public class AudioBook extends Book{
     private int duration;
     private String reader;
     private boolean isPlaying;
+    private static int countAB = 0;
 
     public AudioBook(String title, String author, int publication_year, float price, int duration, String reader){
         super(title, author, publication_year, price);
@@ -19,6 +20,7 @@ public class AudioBook extends Book{
         }
         isPlaying = false;
         this.type = "AudioBook";
+        countAB++;
     }
 
     public AudioBook(AudioBook ab){
@@ -27,7 +29,10 @@ public class AudioBook extends Book{
         this.reader = ab.reader;
         isPlaying = false;
         this.type = "AudioBook";
+        countAB++;
     }
+
+    public static int getCountAB() { return countAB; }
 
     public int getDuration() {
         return duration;
@@ -44,6 +49,7 @@ public class AudioBook extends Book{
             return "зупинена";
         }
     }
+
 
     public void setDuration(int duration){
         if (duration < 0){
@@ -82,6 +88,7 @@ public class AudioBook extends Book{
                 " зараз книга " + getIsPlaying() +
                 " її ціна " + price + "гривень\n";
     }
+
 
     public boolean equals(AudioBook b){
         return title.equals(b.title) &&
