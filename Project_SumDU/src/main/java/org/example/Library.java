@@ -6,20 +6,27 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.lang.reflect.Type;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Library {
 
+    private Connection con;
+    private BookDAO dao;
+
     private String name;
-    ArrayList<Book> books;
+    private ArrayList<Book> books;
     private static int countAll = 0;
 
-    public Library(String name) {
+    public Library(String name) throws SQLException, IOException {
         books = new ArrayList<Book>();
         this.name = name;
         countAll = 0;
+        con = Database.getConnection();
+        Database.init(con);
+        dao = new BookDAO(con);
     };
 
     public int getCountAll(){
@@ -151,11 +158,23 @@ public class Library {
         }
     }
 
-    public void addNewBook(Book bk, int quantity){
+    public void addNewBook(Book bk, int quantity) throws SQLException {
         for (int i = 0; i < quantity; i++){
             books.add(bk);
-            countAll++;
+            //countAll++;
+            dao.save(bk);
         }
+    }
+
+    public ArrayList<Book> loadFromDB() throws SQLException {
+        ArrayList<Book> loadedBooks = dao.findAll(con);
+        if (loadedBooks != null){
+            books = loadedBooks;
+            System.out.println("Успішно завантажено з бази даних");
+        } else {
+            System.out.println("В базі даних немає книг");
+        }
+        return books;
     }
 
     public ArrayList<Book> loadFromJson(String fileName) {
@@ -235,6 +254,7 @@ public class Library {
 
     public boolean printAllBooks(){
         if (!books.isEmpty()){
+            countAll = books.size();
             int i = 0;
             for (Book book : books){
                 i++;

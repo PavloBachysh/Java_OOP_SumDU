@@ -11,3 +11,4 @@ CREATE TABLE IF NOT EXISTS books(
                       link varchar(100),
                       num_of_pages smallint
 );
+

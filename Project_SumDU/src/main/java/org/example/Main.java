@@ -1,4 +1,7 @@
 package org.example;
+import java.io.IOException;
+import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
@@ -10,10 +13,11 @@ public class Main {
     /**
      * Драйвер програми
      */
-    static void main() {
+    static void main() throws SQLException, IOException {
         Scanner scanner = new Scanner(System.in);
         Library lib = new Library("First Library");
-        lib.loadFromJson("books.json");
+        //lib.loadFromJson("books.json");
+        lib.loadFromDB();
         int command;
         while (true) {
             printMenu();
@@ -81,7 +85,7 @@ public class Main {
                     lib.filter(scanner);
                     break;
                 case 0:
-                    lib.saveToJson("books.json");
+                    //lib.saveToJson("books.json");
                     System.out.println("Завершення роботи");
                     return;
                 default:

@@ -20,6 +20,7 @@ public class Database {
             props.load(input);
         }
 
+        System.out.println("До бази даних під'єднано");
         return DriverManager.getConnection(
                 props.getProperty("db.url"),
                 props.getProperty("db.user"),
