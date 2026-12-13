@@ -1,4 +1,4 @@
-CREATE TABLE books(
+CREATE TABLE IF NOT EXISTS books(
                       id bigint GENERATED ALWAYS AS IDENTITY PRIMARY key,
                       bookType varchar(25) not null,
                       title varchar(50) not null,
