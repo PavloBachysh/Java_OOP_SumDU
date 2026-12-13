@@ -20,11 +20,11 @@ public class Library {
     private ArrayList<Book> books;
     private static int countAll = 0;
 
-    public Library(String name) throws SQLException, IOException {
+    public Library(String name, Connection con) throws SQLException, IOException {
         books = new ArrayList<Book>();
         this.name = name;
         countAll = 0;
-        con = Database.getConnection();
+        this.con = con;
         Database.init(con);
         dao = new BookDAO(con);
     };

@@ -5,16 +5,16 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.sql.*;
 import java.util.Properties;
+import java.nio.file.*;
 
 public class Database {
 
-    public static Connection getConnection() throws SQLException, IOException {
+    public static Connection getConnection(Path dbPath) throws SQLException, IOException {
         Properties props = new Properties();
 
-        try(InputStream input = Database.class
-                .getResourceAsStream("/db.properties")){
+        try(InputStream input = Files.newInputStream(dbPath)){
             if (input == null){
-                throw new IOException("db.properties not found");
+                throw new IOException("Database not found");
             }
 
             props.load(input);

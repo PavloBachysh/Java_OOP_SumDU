@@ -1,5 +1,6 @@
 package org.example;
 import java.io.IOException;
+import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -13,9 +14,12 @@ public class Main {
     /**
      * Драйвер програми
      */
-    static void main() throws SQLException, IOException {
+    static void main(String[] args) throws SQLException, IOException {
+        Path dbPath = Path.of(args[0]);
+        Connection connection = Database.getConnection(dbPath);
+
         Scanner scanner = new Scanner(System.in);
-        Library lib = new Library("First Library");
+        Library lib = new Library("First Library", connection);
         //lib.loadFromJson("books.json");
         lib.loadFromDB();
         int command;
