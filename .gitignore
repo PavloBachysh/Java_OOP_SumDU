@@ -16,4 +16,7 @@ buildNumber.properties
 # JDT-specific (Eclipse Java Development Tools)
 .classpath
 
+#Databese properties
+Project_SumDU/*.properties
+
 .idea/
