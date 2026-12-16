@@ -1,6 +1,6 @@
 package org.example;
 
-public abstract class AbstractBook {
+public abstract class AbstractBook implements Comparable<AbstractBook>{
     /**Назва книги*/
     protected String title;
     /**Автор книги*/
@@ -115,6 +115,11 @@ public abstract class AbstractBook {
                 author.equals(b.author) &&
                 publication_year == b.publication_year &&
                 Float.compare(price, b.price)==0;
+    }
+
+    @Override
+    public int compareTo(AbstractBook o) {
+        return this.title.compareTo(o.title);
     }
 
 

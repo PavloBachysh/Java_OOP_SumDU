@@ -81,7 +81,13 @@ public class Main {
                     break;
                 case 6:
                     System.out.println("Всі книги:");
-                    if (lib.printAllBooks() == false) {
+                    if (lib.printAllBooks(lib.getBooks()) == false) {
+                        System.out.println("Книг немає");
+                    }
+                    break;
+                case 7:
+                    System.out.println("Всі книги:");
+                    if (lib.printAllBooksSorted(lib.getBooks()) == false) {
                         System.out.println("Книг немає");
                     }
                     break;
@@ -112,6 +118,7 @@ public class Main {
                         "4 - Додати нову аудіо книгу\n" +
                         "5 - Додати новий комікс\n" +
                         "6 - Вивести інформацію про всі книги\n" +
+                        "7 - Вивести інформацію про всі книги (в порядку)\n" +
                         "9 - Пошук книг за критерієм\n" +
                         "0 - Завершити роботу"
         );

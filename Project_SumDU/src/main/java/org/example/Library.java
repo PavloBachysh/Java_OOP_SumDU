@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.lang.reflect.Type;
 import java.sql.*;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -252,11 +253,28 @@ public class Library {
         return false;
     }
 
-    public boolean printAllBooks(){
+    public boolean printAllBooks(ArrayList<Book> books){
         if (!books.isEmpty()){
             countAll = books.size();
+            printBooks(books);
+            System.out.println("Всього у колекції " + getCountAll() + " книг:");
+            System.out.println(" - Просто книг " + getCountBook());
+            System.out.println(" - Електронних книг " + EBook.getCountEB());
+            System.out.println(" - Аудіо книг " + AudioBook.getCountAB());
+            System.out.println(" - Коміксів " + Comics.getCountC());
+            System.out.println(" - Паперових книг " + PaperBook.getCountPB());
+            System.out.println();
+            return true;
+        }
+        return false;
+    }
+
+    public boolean printAllBooksSorted(ArrayList<Book> booksForSort){
+        Collections.sort(booksForSort);
+        if (!booksForSort.isEmpty()){
+            countAll = booksForSort.size();
             int i = 0;
-            for (Book book : books){
+            for (Book book : booksForSort){
                 i++;
                 System.out.println(i + ": " + book.toString());
             }
@@ -271,6 +289,7 @@ public class Library {
         }
         return false;
     }
+
 
 
     private void printFilter() {
