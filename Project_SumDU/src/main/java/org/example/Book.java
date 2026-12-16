@@ -28,5 +28,5 @@ public class Book extends AbstractBook{
         super(book);
         this.type = "Book";
     }
-    
+
 }

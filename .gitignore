@@ -17,11 +17,6 @@ buildNumber.properties
 .classpath
 
 #Databese properties
-Project_SumDU/
-src/
-main/
-java/
-resources/
-*.properties
+Project_SumDU/src/main/resources/db.properties
 
 .idea/
