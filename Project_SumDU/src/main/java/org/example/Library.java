@@ -424,25 +424,14 @@ public class Library {
     }
 
     public ArrayList<Book> sortByAuthor(ArrayList<Book> books){
-        Comparator<Book> cmp = new Comparator<Book>() {
-            @Override
-            public int compare(Book o1, Book o2) {
-                return o1.getAuthor().compareTo(o2.getAuthor());
-            }
-        };
+        Comparator<Book> cmp = (o1, o2) -> o1.getAuthor().compareTo(o2.getAuthor());
         books.sort(cmp);
         return books;
 
     }
 
     public ArrayList<Book> sortByPrice(ArrayList<Book> books){
-        Comparator<Book> cmp = new Comparator<Book>() {
-            @Override
-            public int compare(Book o1, Book o2) {
-                return Float.compare(o1.getPrice(), o2.getPrice());
-            }
-        };
-
+        Comparator<Book> cmp = (o1, o2) -> Float.compare(o1.getPrice(), o2.getPrice());
         books.sort(cmp);
         return books;
 
