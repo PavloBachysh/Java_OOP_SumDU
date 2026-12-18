@@ -79,20 +79,14 @@ public class Main {
                         System.out.println("Неправильно введено дані для нового коміксу");
                     }
                     break;
-                case 6:
+                case 8:
+                    lib.filter(scanner);
+                    break;
+                case 9:
                     System.out.println("Всі книги:");
                     if (lib.printAllBooks(lib.getBooks()) == false) {
                         System.out.println("Книг немає");
                     }
-                    break;
-                case 7:
-                    System.out.println("Всі книги:");
-                    if (lib.printAllBooksSorted(lib.getBooks()) == false) {
-                        System.out.println("Книг немає");
-                    }
-                    break;
-                case 9:
-                    lib.filter(scanner);
                     break;
                 case 0:
                     //lib.saveToJson("books.json");
@@ -117,9 +111,9 @@ public class Main {
                         "3 - Додати нову паперову книгу\n" +
                         "4 - Додати нову аудіо книгу\n" +
                         "5 - Додати новий комікс\n" +
-                        "6 - Вивести інформацію про всі книги\n" +
-                        "7 - Вивести інформацію про всі книги (в порядку)\n" +
-                        "9 - Пошук книг за критерієм\n" +
+                        "7 - Вивести відсортовані книги\n" +
+                        "8 - Пошук книг за критерієм\n" +
+                        "9 - Вивести інформацію про всі книги\n" +
                         "0 - Завершити роботу"
         );
     }

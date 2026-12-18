@@ -7,10 +7,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.sql.*;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.InputMismatchException;
-import java.util.Scanner;
+import java.util.*;
 
 public class Library {
 
@@ -424,6 +421,75 @@ public class Library {
             break;
         }
         return toReturn;
+    }
+
+    public ArrayList<Book> sortByAuthor(ArrayList<Book> books){
+        Comparator<Book> cmp = new Comparator<Book>() {
+            @Override
+            public int compare(Book o1, Book o2) {
+                return o1.getAuthor().compareTo(o2.getAuthor());
+            }
+        };
+        books.sort(cmp);
+        return books;
+
+    }
+
+    public ArrayList<Book> sortByPrice(ArrayList<Book> books){
+        Comparator<Book> cmp = new Comparator<Book>() {
+            @Override
+            public int compare(Book o1, Book o2) {
+                return Float.compare(o1.getPrice(), o2.getPrice());
+            }
+        };
+
+        books.sort(cmp);
+        return books;
+
+    }
+
+    private void printSort() {
+        System.out.println(
+                "Виберіть команду: \n" +
+                        "1 - За назвою (за замовчуванням)\n" +
+                        "2 - За автором\n" +
+                        "3 - За ціною\n" +
+                        "0 - Назад"
+        );
+    }
+
+    public void sorting(Scanner scanner){
+        ArrayList<Book> resBooks = new ArrayList<Book>();
+        printSort();
+        int command = inputInt(scanner);
+        switch (command){
+            case 1:
+                System.out.println("Книги, відсортовані за назвою");
+                resBooks = this.getBooks();
+                if (printAllBooksSorted(resBooks) == false) {
+                    System.out.println("Немає книг");
+                }
+                break;
+            case 2:
+                System.out.println("Книги, відсортовані за автором");
+                resBooks = sortByAuthor(this.getBooks());
+                if (printBooks(resBooks) == false) {
+                    System.out.println("Немає книг");
+                }
+                break;
+            case 3:
+                System.out.println("Книги, відсортовані за ціною");
+                resBooks = sortByPrice(this.getBooks());
+                if (printBooks(resBooks) == false) {
+                    System.out.println("Немає книг");
+                }
+                break;
+            case 0:
+                return;
+            default:
+                System.out.println("Даної команди не існує");
+                break;
+        }
     }
 
 
