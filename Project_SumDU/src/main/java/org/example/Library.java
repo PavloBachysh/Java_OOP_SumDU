@@ -473,14 +473,14 @@ public class Library {
             case 2:
                 System.out.println("Книги, відсортовані за автором");
                 resBooks = sortByAuthor(this.getBooks());
-                if (printBooks(resBooks) == false) {
+                if (printAllBooks(resBooks) == false) {
                     System.out.println("Немає книг");
                 }
                 break;
             case 3:
                 System.out.println("Книги, відсортовані за ціною");
                 resBooks = sortByPrice(this.getBooks());
-                if (printBooks(resBooks) == false) {
+                if (printAllBooks(resBooks) == false) {
                     System.out.println("Немає книг");
                 }
                 break;

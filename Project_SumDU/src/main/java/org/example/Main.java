@@ -79,6 +79,9 @@ public class Main {
                         System.out.println("Неправильно введено дані для нового коміксу");
                     }
                     break;
+                case 7:
+                    lib.sorting(scanner);
+                    break;
                 case 8:
                     lib.filter(scanner);
                     break;
