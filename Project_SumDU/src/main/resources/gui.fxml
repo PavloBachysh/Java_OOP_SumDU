@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.collections.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.Gui">
+    <children>
+        <Label layoutX="18.0" layoutY="10.0" prefHeight="20.0" prefWidth="724.0" text="Add book" />
+
+        <TextField fx:id="titleField" layoutX="18.0" layoutY="36.0" prefHeight="28.0" prefWidth="229.0" promptText="Title" />
+        <TextField fx:id="authorField" layoutX="259.0" layoutY="36.0" prefHeight="28.0" prefWidth="203.0" promptText="Author" />
+        <TextField fx:id="publicationYearField" layoutX="475.0" layoutY="36.0" prefHeight="28.0" prefWidth="119.0" promptText="Publication Year" />
+        <TextField fx:id="priceField" layoutX="609.0" layoutY="36.0" prefHeight="28.0" prefWidth="119.0" promptText="Price" />
+
+
+        <ComboBox fx:id="typeComboBox" layoutX="18.0" layoutY="70.0" onAction="#changeType" prefHeight="28.0" prefWidth="165.0" promptText="Select type">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <String fx:value="Book" />
+                    <String fx:value="EBook" />
+                    <String fx:value="PaperBook" />
+                    <String fx:value="AudioBook" />
+                    <String fx:value="Comics" />
+                </FXCollections>
+            </items>
+        </ComboBox>
+
+
+        <TextField fx:id="extraInfoField1" layoutX="193.0" layoutY="71.0" prefHeight="28.0" prefWidth="536.0" promptText="Additional information1" visible="false" />
+        <TextField fx:id="extraInfoField2" layoutX="193.0" layoutY="111.0" prefHeight="28.0" prefWidth="536.0" promptText="Additional information2" visible="false"/>
+
+
+        <Button fx:id="addButton" layoutX="18.0" layoutY="109.0" mnemonicParsing="false" onAction="#onAddBook" prefHeight="28.0" prefWidth="165.0" text="Add" />
+
+        <Label layoutX="18.0" layoutY="205.0" prefHeight="28.0" prefWidth="724.0" text="All books" />
+        <ListView fx:id="booksListView" layoutX="18.0" layoutY="231.0" prefHeight="173.0" prefWidth="705.0" />
+
+        <Label layoutX="18.0" layoutY="417.0" prefHeight="20.0" prefWidth="724.0" text="Search by UUID" />
+        <TextField fx:id="searchUuidField" layoutX="18.0" layoutY="443.0" prefHeight="28.0" prefWidth="659.0" promptText="Enter UUID" />
+        <Button fx:id="findButton" layoutX="687.0" layoutY="443.0" mnemonicParsing="false" onAction="#onSearchByUuid" prefHeight="28.0" prefWidth="55.0" text="Find" />
+
+        <Label layoutX="18.0" layoutY="485.0" prefHeight="20.0" prefWidth="724.0" text="Result" />
+        <ListView fx:id="resultListView" layoutX="18.0" layoutY="511.0" prefHeight="92.0" prefWidth="705.0" />
+    </children>
+</AnchorPane>

@@ -39,6 +39,14 @@ public class Library {
         return (ArrayList<Book>)books.clone();
     }
 
+    public ArrayList<String> getBooksShortStringList(ArrayList<Book> books){
+        ArrayList<String> shorts = new ArrayList<String>();
+        for (Book b : books){
+            shorts.add(b.toStringShort());
+        }
+        return shorts;
+    }
+
     public String getName() {
         return name;
     }

@@ -104,7 +104,7 @@ public abstract class AbstractBook implements Comparable<AbstractBook>, Identifi
      */
 
     public String toStringShort(){
-        return "Книга: " + title + ". Має номер " + uuid;
+        return type + ": " + title + ". Має номер " + uuid;
     }
 
     @Override
