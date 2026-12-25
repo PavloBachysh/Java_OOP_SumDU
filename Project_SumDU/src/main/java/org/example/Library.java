@@ -250,6 +250,19 @@ public class Library {
         return false;
     }
 
+    public boolean printBooksShort(ArrayList<Book> books){
+        if (!books.isEmpty()){
+            int i = 0;
+            for (Book book : books){
+                i++;
+                System.out.println(i + ": " + book.toStringShort());
+            }
+            System.out.println();
+            return true;
+        }
+        return false;
+    }
+
     public boolean printAllBooks(ArrayList<Book> books){
         if (!books.isEmpty()){
             countAll = books.size();

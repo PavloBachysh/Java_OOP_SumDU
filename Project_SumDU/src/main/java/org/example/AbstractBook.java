@@ -1,6 +1,8 @@
 package org.example;
 
-public abstract class AbstractBook implements Comparable<AbstractBook>{
+import java.util.UUID;
+
+public abstract class AbstractBook implements Comparable<AbstractBook>, Identifiable{
     /**Назва книги*/
     protected String title;
     /**Автор книги*/
@@ -10,6 +12,7 @@ public abstract class AbstractBook implements Comparable<AbstractBook>{
     /**Ціна книги*/
     protected float price;
     protected String type;
+    protected UUID uuid = UUID.randomUUID();
 
     /**
      * Конструктор класу
@@ -60,6 +63,7 @@ public abstract class AbstractBook implements Comparable<AbstractBook>{
     }
     public float getPrice() {return price;}
     public String getType() { return type; }
+    public UUID getUuid() {return uuid;}
 
     public void setTitle(String title){
         if (title.trim().length() == 0){
@@ -90,10 +94,19 @@ public abstract class AbstractBook implements Comparable<AbstractBook>{
         }
     }
 
+    protected void setUuid(UUID uuid){
+        this.uuid = uuid;
+    }
+
     /**
      * Перевантажений метод toString()
      * @return опис книги
      */
+
+    public String toStringShort(){
+        return "Книга: " + title + ". Має номер " + uuid;
+    }
+
     @Override
     public String toString(){
         StringBuilder sb = new StringBuilder();

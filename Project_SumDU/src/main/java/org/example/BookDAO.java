@@ -2,6 +2,7 @@ package org.example;
 
 import java.sql.*;
 import java.util.ArrayList;
+import java.util.UUID;
 
 public class BookDAO {
 
@@ -14,8 +15,8 @@ public class BookDAO {
     public void save(Book b) throws SQLException{
 
         String sql = """
-                INSERT INTO books (bookType, title, author, publication_year, price, duration, reader, illustrator, link, num_of_pages)
-                VALUES (?,?,?,?,?,?,?,?,?,?)
+                INSERT INTO books (bookType, title, author, publication_year, price, duration, reader, illustrator, link, num_of_pages, uuid)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?)
                 """;
         String type = b.getType();
         String title = b.getTitle();
@@ -29,6 +30,7 @@ public class BookDAO {
         //int num_of_pages;
         Integer duration = null;
         Integer num_of_pages = null;
+        UUID uuid = b.getUuid();
 
         switch (type){
             case "Book":
@@ -71,6 +73,7 @@ public class BookDAO {
             }else{
                 ps.setInt(10, num_of_pages);
             }
+            ps.setObject(11, uuid);
 
             ps.executeUpdate();
 
@@ -130,6 +133,7 @@ public class BookDAO {
                 break;
         }
 
+        b.setUuid(rs.getObject("uuid",  UUID.class));
         return b;
 
     }
