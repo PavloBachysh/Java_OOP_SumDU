@@ -41,8 +41,14 @@ public class Main {
                 case 5:
                     System.out.println("Введіть UUID книги, яку ви шукаєте");
                     String str = scanner.nextLine();
-                    UUID uuid = UUID.fromString(str);
-                    lib.printBooksShort(lib.findBook(uuid));
+                    try{
+                        UUID uuid = UUID.fromString(str);
+                        if (lib.printBooksShort(lib.findBook(uuid)) == false){
+                            System.out.println("Книгу за цим UUID не знайдено.");
+                        }
+                    } catch (IllegalArgumentException e){
+                        System.out.println(e.getMessage());
+                    }
                     break;
                 case 6:
                     lib.printBooksShort(lib.getBooks());
