@@ -27,6 +27,9 @@ public class Library {
         dao = new BookDAO(con);
     };
 
+
+
+
     public int getCountAll(){
         return countAll;
     }
@@ -43,9 +46,14 @@ public class Library {
         return name;
     }
 
+
+
     public void setName(String name) {
         this.name = name;
-    }
+    }]
+
+
+
 
     public Book createBook(Scanner scanner) {
         String title;
@@ -164,6 +172,10 @@ public class Library {
         }
     }
 
+
+
+
+
     public ArrayList<Book> loadFromDB() throws SQLException {
         ArrayList<Book> loadedBooks = dao.findAll(con);
         if (loadedBooks != null){
@@ -175,67 +187,71 @@ public class Library {
         return books;
     }
 
-    public ArrayList<Book> loadFromJson(String fileName) {
-        Gson gson = new Gson();
-        ArrayList<Book> books = new ArrayList<Book>();
-        try {
-            FileReader reader = new FileReader(fileName);
-            JsonArray jsonArray = JsonParser.parseReader(reader).getAsJsonArray();
-            for (JsonElement el : jsonArray){
-                JsonObject jsonObject = el.getAsJsonObject();
-                String typeStr = jsonObject.get("type").getAsString();
-                Type type;
-                Book newBook;
-                switch (typeStr){
-                    case "Book":
-                        type = Book.class;
-                        newBook = new Book(gson.fromJson(jsonObject, type));
-                        break;
-                    case "EBook":
-                        type = EBook.class;
-                        newBook = new EBook(gson.fromJson(jsonObject, type));
-                        break;
-                    case "PaperBook":
-                        type = PaperBook.class;
-                        newBook = new PaperBook(gson.fromJson(jsonObject, type));
-                        break;
-                    case "AudioBook":
-                        type = AudioBook.class;
-                        newBook = new AudioBook(gson.fromJson(jsonObject, type));
-                        break;
-                    case "Comics":
-                        type = Comics.class;
-                        newBook = new Comics(gson.fromJson(jsonObject, type));
-                        break;
-                    default:
-                        type = Book.class;
-                        newBook = new Book(gson.fromJson(jsonObject, type));
-                        break;
-                }
-                this.addNewBook(newBook, 1);
-            }
-            reader.close();
-            System.out.println("Завантажено успішно");
+//    public ArrayList<Book> loadFromJson(String fileName) {
+//        Gson gson = new Gson();
+//        ArrayList<Book> books = new ArrayList<Book>();
+//        try {
+//            FileReader reader = new FileReader(fileName);
+//            JsonArray jsonArray = JsonParser.parseReader(reader).getAsJsonArray();
+//            for (JsonElement el : jsonArray){
+//                JsonObject jsonObject = el.getAsJsonObject();
+//                String typeStr = jsonObject.get("type").getAsString();
+//                Type type;
+//                Book newBook;
+//                switch (typeStr){
+//                    case "Book":
+//                        type = Book.class;
+//                        newBook = new Book(gson.fromJson(jsonObject, type));
+//                        break;
+//                    case "EBook":
+//                        type = EBook.class;
+//                        newBook = new EBook(gson.fromJson(jsonObject, type));
+//                        break;
+//                    case "PaperBook":
+//                        type = PaperBook.class;
+//                        newBook = new PaperBook(gson.fromJson(jsonObject, type));
+//                        break;
+//                    case "AudioBook":
+//                        type = AudioBook.class;
+//                        newBook = new AudioBook(gson.fromJson(jsonObject, type));
+//                        break;
+//                    case "Comics":
+//                        type = Comics.class;
+//                        newBook = new Comics(gson.fromJson(jsonObject, type));
+//                        break;
+//                    default:
+//                        type = Book.class;
+//                        newBook = new Book(gson.fromJson(jsonObject, type));
+//                        break;
+//                }
+//                this.addNewBook(newBook, 1);
+//            }
+//            reader.close();
+//            System.out.println("Завантажено успішно");
+//
+//        }
+//        catch (IOException e) {
+//            System.out.println("Помилка читання: " + e.getMessage());
+//        }
+//        catch (Exception e) {
+//            System.out.println("Помилка обробки JSON: " + e.getMessage());
+//        }
+//        return books;
+//    }
+//
+//    public void saveToJson(String fileName) {
+//        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+//        try {
+//            FileWriter writer = new FileWriter(fileName);
+//            gson.toJson(books, writer);
+//            writer.close();
+//            System.out.println("Збережено успішно"); }
+//        catch (IOException e) {
+//            System.out.println("Помилка запису: " + e.getMessage()); }
+//    }
 
-        }
-        catch (IOException e) {
-            System.out.println("Помилка читання: " + e.getMessage());
-        }
-        catch (Exception e) {
-            System.out.println("Помилка обробки JSON: " + e.getMessage());
-        }
-        return books;
-    }
-    public void saveToJson(String fileName) {
-        Gson gson = new GsonBuilder().setPrettyPrinting().create();
-        try {
-            FileWriter writer = new FileWriter(fileName);
-            gson.toJson(books, writer);
-            writer.close();
-            System.out.println("Збережено успішно"); }
-        catch (IOException e) {
-            System.out.println("Помилка запису: " + e.getMessage()); }
-    }
+
+
 
     private boolean printBooks(ArrayList<Book> books){
         if (!books.isEmpty()){
@@ -299,6 +315,10 @@ public class Library {
         }
         return false;
     }
+
+
+
+
 
 
     private void printCreating(){
@@ -430,8 +450,6 @@ public class Library {
         }
     }
 
-
-
     private ArrayList<Book> affordable(float money){
         ArrayList<Book> result = new ArrayList<Book>();
         for (Book book : books){
@@ -487,6 +505,8 @@ public class Library {
 
 
 
+
+
     private int inputInt(Scanner scanner){
         int toReturn;
         while(true){
@@ -516,6 +536,10 @@ public class Library {
         }
         return toReturn;
     }
+
+
+
+
 
     public ArrayList<Book> sortByAuthor(ArrayList<Book> books){
         Comparator<Book> cmp = (o1, o2) -> o1.getAuthor().compareTo(o2.getAuthor());
@@ -573,6 +597,23 @@ public class Library {
                 System.out.println("Даної команди не існує");
                 break;
         }
+    }
+
+
+
+
+    public boolean update(Book oldBook, Book newBook){
+        int idx = books.indexOf(oldBook);
+        
+        if (idx == -1){
+            return false;
+        }
+        if (!oldBook.equals(newBook) && books.contains(newBook)){
+            return false;
+        }
+
+        books.set(idx, newBook);
+        return true;
     }
 
 
