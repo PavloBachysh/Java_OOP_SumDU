@@ -380,11 +380,12 @@ public class Library {
                         "2 - Не старіша за ...рік\n" +
                         "3 - Фізична версія\n" +
                         "4 - Електронна версія\n" +
+                        "5 - За UUID\n" +
                         "0 - Назад"
         );
     }
 
-    public void filter(Scanner scanner){
+    public void filter(Scanner scanner) throws SQLException {
         ArrayList<Book> resBooks = new ArrayList<Book>();
         printFilter();
         int command = inputInt(scanner);
@@ -473,6 +474,15 @@ public class Library {
 
         }
         return result;
+    }
+
+    public ArrayList<Book> findBook(UUID uuid) throws SQLException {
+        ArrayList<Book> books = new ArrayList<Book>();
+        Book b = dao.findByUuid(uuid);
+        if (b != null){
+            books.add(b);
+        }
+        return books;
     }
 
 

@@ -6,6 +6,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
+import java.util.UUID;
 
 /**
  * Головнйи клас програми
@@ -36,6 +37,12 @@ public class Main {
             switch (command) {
                 case 1:
                     lib.creating(scanner);
+                    break;
+                case 5:
+                    System.out.println("Введіть UUID книги, яку ви шукаєте");
+                    String str = scanner.nextLine();
+                    UUID uuid = UUID.fromString(str);
+                    lib.printBooksShort(lib.findBook(uuid));
                     break;
                 case 6:
                     lib.printBooksShort(lib.getBooks());
@@ -71,6 +78,7 @@ public class Main {
         System.out.println(
                 "Виберіть команду: \n" +
                         "1 - Додати нову книгу\n" +
+                        "5 - Знайти книгу за UUID\n" +
                         "6 - Вивести коротку інформацію про всі книги\n" +
                         "7 - Вивести відсортовані книги\n" +
                         "8 - Пошук книг за критерієм\n" +

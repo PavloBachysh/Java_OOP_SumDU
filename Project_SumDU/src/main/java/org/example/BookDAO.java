@@ -98,6 +98,21 @@ public class BookDAO {
 
     }
 
+    public Book findByUuid(UUID uuid) throws SQLException{
+       String sql = "SELECT * FROM books WHERE uuid = ?";
+
+       try(PreparedStatement ps = connection.prepareStatement(sql)){
+           ps.setObject(1, uuid);
+
+           try(ResultSet rs = ps.executeQuery()){
+               if (rs.next()){
+                   return mapData(rs);
+               }
+           }
+       }
+       return null;
+    }
+
     public Book mapData(ResultSet rs) throws SQLException{
         String title = rs.getString("title");
         String author = rs.getString("author");
