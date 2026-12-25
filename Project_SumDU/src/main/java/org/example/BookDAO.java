@@ -153,6 +153,22 @@ public class BookDAO {
         return true;
     }
 
+    public boolean delete(UUID uuid) throws SQLException{
+        String sql = """
+                delete from books
+                where uuid = ?;
+                """;
+        try (PreparedStatement ps = connection.prepareStatement(sql)){
+            ps.setObject(1, uuid);
+            int res = ps.executeUpdate();
+            if (res == 0){
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     public ArrayList<Book> findAll(Connection connection) throws SQLException{
         ArrayList<Book> res = new ArrayList<Book>();
 

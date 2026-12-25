@@ -317,6 +317,13 @@ public class Library {
         return false;
     }
 
+    private void printBooksWithIdx(String text) {
+        System.out.println(text);
+        for (Book b : books){
+            System.out.print(books.indexOf(b) + " - " + b.toString());
+        }
+    }
+
 
 
 
@@ -809,13 +816,6 @@ public class Library {
         System.out.println(sb.toString());
     }
 
-    private void printBooksWithIdx(String text) {
-        System.out.println(text);
-        for (Book b : books){
-            System.out.print(books.indexOf(b) + " - " + b.toString());
-        }
-    }
-
     private boolean update(Book oldBook, Book newBook){
         int idx = books.indexOf(oldBook);
 
@@ -835,5 +835,37 @@ public class Library {
     }
 
 
+
+
+    public boolean deleting(Scanner scanner) throws SQLException {
+        printBooksWithIdx("Виберіть книгу, яку хочете видалити: ");
+        int idx = inputInt(scanner);
+        if (idx < 0 || idx >= books.size()) {
+            System.out.println("Некоректне значення");
+            return false;
+        }
+        Book book = books.get(idx);
+        UUID uuid = book.getUuid();
+        System.out.println("Ви впевнені? (y/n)");
+        scanner.nextLine();
+        String answer = scanner.nextLine();
+        if (answer.toLowerCase().equals("y")){
+            books.remove(idx);
+            System.out.println("Книгу успішно видалено з локального списку");
+            if (!deleteOnDB(uuid)){
+                return false;
+            }else {
+                System.out.println("Книгу успішно видалено з бази даних");
+            }
+        } else{
+            return false;
+        }
+
+        return true;
+    }
+
+    private boolean deleteOnDB(UUID uuid) throws SQLException {
+        return dao.delete(uuid);
+    }
 
 }

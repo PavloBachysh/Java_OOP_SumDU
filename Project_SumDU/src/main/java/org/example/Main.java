@@ -43,6 +43,11 @@ public class Main {
                         System.out.println("Не вдалось оновити запис");
                     }
                     break;
+                case 3:
+                    if (!lib.deleting(scanner)){
+                        System.out.println("Не вдалось видалити запис");
+                    }
+                    break;
                 case 5:
                     System.out.println("Введіть UUID книги, яку ви шукаєте");
                     String str = scanner.nextLine();
@@ -90,6 +95,7 @@ public class Main {
                 "Виберіть команду: \n" +
                         "1 - Додати нову книгу\n" +
                         "2 - Оновити дані книги\n" +
+                        "3 - Видалити книгу\n" +
                         "5 - Знайти книгу за UUID\n" +
                         "6 - Вивести коротку інформацію про всі книги\n" +
                         "7 - Вивести відсортовані книги\n" +
