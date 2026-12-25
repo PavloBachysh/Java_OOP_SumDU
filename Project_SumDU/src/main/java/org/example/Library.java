@@ -2,6 +2,7 @@ package org.example;
 
 import com.google.gson.*;
 
+import java.awt.print.Paper;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -50,7 +51,7 @@ public class Library {
 
     public void setName(String name) {
         this.name = name;
-    }]
+    }
 
 
 
@@ -602,9 +603,222 @@ public class Library {
 
 
 
-    public boolean update(Book oldBook, Book newBook){
+
+
+    public boolean updating(Scanner scanner) throws SQLException {
+        printBooksWithIdx("Виберіть книгу, яку хочете замінити: ");
+        int idx = inputInt(scanner);
+        if (idx < 0 || idx >= books.size()) {
+            System.out.println("Некоректне значення");
+            return false;
+        }
+        Book book = books.get(idx);
+        Book newBook = null;
+        printUpdating(book);
+        int chosen = inputInt(scanner);
+        int max = 4;
+        switch (book.getType()) {
+            case "Book":
+                max = 4;
+                break;
+            case "AudioBook":
+                max = 6;
+                break;
+            case "Comics":
+                max = 5;
+                break;
+            case "EBook":
+                max = 5;
+                break;
+            case "PaperBook":
+                max = 5;
+                break;
+        }
+        if (chosen < 1 || chosen > max){
+            System.out.println("Некоректне значення");
+            return false;
+        }
+        String newStr;
+        int newInt;
+        float newFloat;
+        scanner.nextLine();
+        try {
+            switch (chosen) {
+                case 1:
+                    System.out.println("Введіть нову назву");
+                    newStr = scanner.nextLine();
+                    switch (book.getType()) {
+                        case "Book":
+                            newBook = new Book(newStr, book.getAuthor(), book.getPublicationYear(), book.getPrice());
+                            break;
+                        case "AudioBook":
+                            newBook = new AudioBook(newStr, book.getAuthor(), book.getPublicationYear(), book.getPrice(), ((AudioBook)book).getDuration(),((AudioBook)book).getReader());
+                            break;
+                        case "Comics":
+                            newBook = new Comics(newStr, book.getAuthor(), book.getPublicationYear(), book.getPrice(),((Comics)book).getIllustrator());
+                            break;
+                        case "EBook":
+                            newBook = new EBook(newStr, book.getAuthor(), book.getPublicationYear(), book.getPrice(),((EBook)book).getLink());
+                            break;
+                        case "PaperBook":
+                            newBook = new PaperBook(newStr, book.getAuthor(), book.getPublicationYear(), book.getPrice(), ((PaperBook)book).getNum_of_pages());
+                            break;
+                    }
+                    break;
+                case 2:
+                    System.out.println("Введіть нового автора");
+                    newStr = scanner.nextLine();
+                    switch (book.getType()) {
+                        case "Book":
+                            newBook = new Book(book.getTitle(), newStr, book.getPublicationYear(), book.getPrice());
+                            break;
+                        case "AudioBook":
+                            newBook = new AudioBook(book.getTitle(), newStr, book.getPublicationYear(), book.getPrice(), ((AudioBook)book).getDuration(),((AudioBook)book).getReader());
+                            break;
+                        case "Comics":
+                            newBook = new Comics(book.getTitle(), newStr, book.getPublicationYear(), book.getPrice(),((Comics)book).getIllustrator());
+                            break;
+                        case "EBook":
+                            newBook = new EBook(book.getTitle(), newStr, book.getPublicationYear(), book.getPrice(),((EBook)book).getLink());
+                            break;
+                        case "PaperBook":
+                            newBook = new PaperBook(book.getTitle(), newStr, book.getPublicationYear(), book.getPrice(), ((PaperBook)book).getNum_of_pages());
+                            break;
+                    }
+                    break;
+                case 3:
+                    System.out.println("Введіть нову дату публікації");
+                    newInt = inputInt(scanner);
+                    switch (book.getType()) {
+                        case "Book":
+                            newBook = new Book(book.getTitle(), book.getAuthor(), newInt, book.getPrice());
+                            break;
+                        case "AudioBook":
+                            newBook = new AudioBook(book.getTitle(), book.getAuthor(), newInt, book.getPrice(), ((AudioBook)book).getDuration(),((AudioBook)book).getReader());
+                            break;
+                        case "Comics":
+                            newBook = new Comics(book.getTitle(), book.getAuthor(), newInt, book.getPrice(),((Comics)book).getIllustrator());
+                            break;
+                        case "EBook":
+                            newBook = new EBook(book.getTitle(), book.getAuthor(), newInt, book.getPrice(),((EBook)book).getLink());
+                            break;
+                        case "PaperBook":
+                            newBook = new PaperBook(book.getTitle(), book.getAuthor(), newInt, book.getPrice(), ((PaperBook)book).getNum_of_pages());
+                            break;
+                    }
+                    break;
+                case 4:
+                    System.out.println("Введіть нову ціну");
+                    newFloat = inputFloat(scanner);
+                    switch (book.getType()) {
+                        case "Book":
+                            newBook = new Book(book.getTitle(), book.getAuthor(), book.getPublicationYear(), newFloat);
+                            break;
+                        case "AudioBook":
+                            newBook = new AudioBook(book.getTitle(), book.getAuthor(), book.getPublicationYear(), newFloat, ((AudioBook)book).getDuration(),((AudioBook)book).getReader());
+                            break;
+                        case "Comics":
+                            newBook = new Comics(book.getTitle(), book.getAuthor(), book.getPublicationYear(), newFloat,((Comics)book).getIllustrator());
+                            break;
+                        case "EBook":
+                            newBook = new EBook(book.getTitle(), book.getAuthor(), book.getPublicationYear(), newFloat,((EBook)book).getLink());
+                            break;
+                        case "PaperBook":
+                            newBook = new PaperBook(book.getTitle(), book.getAuthor(), book.getPublicationYear(), newFloat, ((PaperBook)book).getNum_of_pages());
+                            break;
+                    }
+                    break;
+                case 5:
+                    switch (book.getType()) {
+                        case "AudioBook":
+                            AudioBook ab = (AudioBook) book;
+                            System.out.println("Введіть нову тривалість");
+                            newInt = inputInt(scanner);
+                            newBook = new AudioBook(book.getTitle(), book.getAuthor(), book.getPublicationYear(), book.getPrice(), newInt, ab.getReader());
+                            break;
+                        case "Comics":
+                            System.out.println("Введіть нового Ілюстратора");
+                            newStr = scanner.nextLine();
+                            newBook = new Comics(book.getTitle(), book.getAuthor(), book.getPublicationYear(), book.getPrice(), newStr);
+                            break;
+                        case "EBook":
+                            System.out.println("Введіть нове посилання ");
+                            newStr = scanner.nextLine();
+                            newBook = new EBook(book.getTitle(), book.getAuthor(), book.getPublicationYear(), book.getPrice(), newStr);
+                            break;
+                        case "PaperBook":
+                            System.out.println("Введіть нову кількість сторінок");
+                            newInt = inputInt(scanner);
+                            newBook = new PaperBook(book.getTitle(), book.getAuthor(), book.getPublicationYear(), book.getPrice(), newInt);
+                            break;
+                    }
+                    break;
+                case 6:
+                    System.out.println("Введіть нового читача (озвучка)");
+                    newStr = scanner.nextLine();
+                    AudioBook ab = (AudioBook) book;
+                    newBook = new AudioBook(book.getTitle(), book.getAuthor(), book.getPublicationYear(), book.getPrice(), ab.getDuration(), newStr);
+                    break;
+            }
+        } catch (Exception e){
+            System.out.println(e.getMessage());
+            return false;
+        }
+        if(newBook == null){
+            return false;
+        }
+        if (update(book, newBook)){
+           System.out.println("Локальний запис оновлено");
+        }else {
+            return false;
+        }
+        if (updateOnDB(book, newBook)){
+            System.out.println("Запис в базі даних оновлено");
+        }else {
+            return false;
+        }
+
+        return true;
+    }
+
+    private void printUpdating(Book b) {
+        StringBuilder sb = new StringBuilder();
+        String type = b.getType();
+        sb.append("Який атрибут ви бажаєте замінити: \n" +
+                "1 - Назва\n" +
+                "2 - Автор\n" +
+                "3 - Рік публікації\n" +
+                "4 - Ціна\n");
+        switch (type){
+            case "Book":
+                break;
+            case "AudioBook":
+                sb.append("5 - Тривалість\n + 6 - Читач(озвучка)\n");
+                break;
+            case "Comics":
+                sb.append("5 - Ілюстратор\n");
+                break;
+            case "EBook":
+                sb.append("5 - Посилання\n");
+                break;
+            case "PaperBook":
+                sb.append("5 - Кількість сторінок\n");
+                break;
+        }
+
+        System.out.println(sb.toString());
+    }
+
+    private void printBooksWithIdx(String text) {
+        System.out.println(text);
+        for (Book b : books){
+            System.out.print(books.indexOf(b) + " - " + b.toString());
+        }
+    }
+
+    private boolean update(Book oldBook, Book newBook){
         int idx = books.indexOf(oldBook);
-        
+
         if (idx == -1){
             return false;
         }
@@ -614,6 +828,10 @@ public class Library {
 
         books.set(idx, newBook);
         return true;
+    }
+
+    private boolean updateOnDB(Book oldBook, Book newBook) throws SQLException {
+        return dao.update(oldBook.getUuid(), newBook);
     }
 
 

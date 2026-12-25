@@ -81,6 +81,78 @@ public class BookDAO {
 
     }
 
+    public boolean update(UUID oldUuid, Book b) throws SQLException{
+        String sql = """
+                update books
+                set (bookType, title, author, publication_year, price, duration, reader, illustrator, link, num_of_pages, uuid) = 
+                (?,?,?,?,?,?,?,?,?,?,?)
+                where id = (select id from books where uuid = ?)
+                """;
+
+        String type = b.getType();
+        String title = b.getTitle();
+        String author = b.getAuthor();
+        int publication_year = b.getPublicationYear();
+        float price = b.getPrice();
+        String reader = null;
+        String illustrator = null;
+        String link = null;
+        Integer duration = null;
+        Integer num_of_pages = null;
+        UUID uuid = b.getUuid();
+        switch (type){
+            case "Book":
+                break;
+            case "AudioBook":
+                AudioBook ab = (AudioBook) b;
+                duration = ab.getDuration();
+                reader = ab.getReader();
+                break;
+            case "Comics":
+                Comics c = (Comics)b;
+                illustrator = c.getIllustrator();
+                break;
+            case "EBook":
+                EBook eb = (EBook)b;
+                link = eb.getLink();
+                break;
+            case "PaperBook":
+                PaperBook pb = (PaperBook)b;
+                num_of_pages = pb.getNum_of_pages();
+                break;
+        }
+
+        try(PreparedStatement ps = connection.prepareStatement(sql)){
+            ps.setString(1, type);
+            ps.setString(2, title);
+            ps.setString(3, author);
+            ps.setInt(4, publication_year);
+            ps.setFloat(5, price);
+            if (duration == null){
+                ps.setNull(6, Types.INTEGER);
+            }else{
+                ps.setInt(6, duration);
+            }
+            ps.setString(7, reader);
+            ps.setString(8, illustrator);
+            ps.setString(9, link);
+            if (num_of_pages == null){
+                ps.setNull(10, Types.INTEGER);
+            }else{
+                ps.setInt(10, num_of_pages);
+            }
+            ps.setObject(11, uuid);
+            ps.setObject(12, oldUuid);
+
+            int res = ps.executeUpdate();
+            if (res < 1){
+                return false;
+            }
+
+        }
+        return true;
+    }
+
     public ArrayList<Book> findAll(Connection connection) throws SQLException{
         ArrayList<Book> res = new ArrayList<Book>();
 
