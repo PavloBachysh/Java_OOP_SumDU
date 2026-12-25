@@ -301,6 +301,77 @@ public class Library {
     }
 
 
+    private void printCreating(){
+        System.out.println(
+                "Виберіть команду: \n" +
+                        "1 - Додати нову звичайну книгу\n" +
+                        "2 - Додати нову електронну книгу\n" +
+                        "3 - Додати нову паперову книгу\n" +
+                        "4 - Додати нову аудіо книгу\n" +
+                        "5 - Додати новий комікс\n" +
+                        "0 - Назад"
+        );
+    }
+
+    public void creating(Scanner scanner) throws SQLException {
+        printCreating();
+        int command = inputInt(scanner);
+        scanner.nextLine();
+        switch (command) {
+            case 1:
+                Book newBook = createBook(scanner);
+                if (newBook != null) {
+                    addNewBook(newBook, 1);
+                    System.out.println("Нову книгу додано!");
+                } else {
+                    System.out.println("Неправильно введено дані для нової книги");
+                }
+                break;
+            case 2:
+                EBook newEBook = createEBook(scanner);
+                if (newEBook != null) {
+                    addNewBook(newEBook, 1);
+                    System.out.println("Нову електронну книгу додано!");
+                } else {
+                    System.out.println("Неправильно введено дані для нової електронної книги");
+                }
+                break;
+            case 3:
+                PaperBook newPaperBook = createPaperBook(scanner);
+                if (newPaperBook != null) {
+                    addNewBook(newPaperBook, 1);
+                    System.out.println("Нову паперову книгу додано!");
+                } else {
+                    System.out.println("Неправильно введено дані для нової папепрової книги");
+                }
+                break;
+            case 4:
+                AudioBook newAudioBook = createAudioBook(scanner);
+                if (newAudioBook != null) {
+                    addNewBook(newAudioBook, 1);
+                    System.out.println("Нову аудіо книгу додано!");
+                } else {
+                    System.out.println("Неправильно введено дані для нової аудіо книги");
+                }
+                break;
+            case 5:
+                Comics newComics = createComics(scanner);
+                if (newComics != null) {
+                    addNewBook(newComics, 1);
+                    System.out.println("Новий комікс додано!");
+                } else {
+                    System.out.println("Неправильно введено дані для нового коміксу");
+                }
+                break;
+            case 0:
+                return;
+            default:
+                System.out.println("Даної команди не існує");
+                break;
+        }
+    }
+
+
 
     private void printFilter() {
         System.out.println(
