@@ -15,7 +15,7 @@ public class Main {
     /**
      * Драйвер програми
      */
-    static void main(String[] args) throws SQLException, IOException {
+    static void main(String[] args) throws SQLException, IOException, NotInBoundsException {
         Path dbPath = Path.of(args[0]);
         Connection connection = Database.getConnection(dbPath);
 
@@ -39,13 +39,21 @@ public class Main {
                     lib.creating(scanner);
                     break;
                 case 2:
-                    if(!lib.updating(scanner)){
-                        System.out.println("Не вдалось оновити запис");
+                    try {
+                        if(!lib.updating(scanner)){
+                            System.out.println("Не вдалось оновити запис");
+                        }
+                    } catch (NotInBoundsException e){
+                        System.out.println(e.getMessage());
                     }
                     break;
                 case 3:
-                    if (!lib.deleting(scanner)){
-                        System.out.println("Не вдалось видалити запис");
+                    try{
+                        if (!lib.deleting(scanner)){
+                            System.out.println("Не вдалось видалити запис");
+                        }
+                    } catch (NotInBoundsException e){
+                        System.out.println(e.getMessage());
                     }
                     break;
                 case 5:

@@ -612,12 +612,12 @@ public class Library {
 
 
 
-    public boolean updating(Scanner scanner) throws SQLException {
+    public boolean updating(Scanner scanner) throws SQLException, NotInBoundsException {
         printBooksWithIdx("Виберіть книгу, яку хочете замінити: ");
         int idx = inputInt(scanner);
         if (idx < 0 || idx >= books.size()) {
-            System.out.println("Некоректне значення");
-            return false;
+//            System.out.println("Некоректне значення");
+            throw new NotInBoundsException("Chosen index must be between 0 and " + books.size());
         }
         Book book = books.get(idx);
         Book newBook = null;
@@ -642,8 +642,9 @@ public class Library {
                 break;
         }
         if (chosen < 1 || chosen > max){
-            System.out.println("Некоректне значення");
-            return false;
+//            System.out.println("Некоректне значення");
+//            return false;
+            throw new NotInBoundsException("Chosen index must be between 1 and " + max);
         }
         String newStr;
         int newInt;
@@ -837,12 +838,13 @@ public class Library {
 
 
 
-    public boolean deleting(Scanner scanner) throws SQLException {
+    public boolean deleting(Scanner scanner) throws SQLException, NotInBoundsException {
         printBooksWithIdx("Виберіть книгу, яку хочете видалити: ");
         int idx = inputInt(scanner);
         if (idx < 0 || idx >= books.size()) {
-            System.out.println("Некоректне значення");
-            return false;
+//            System.out.println("Некоректне значення");
+//            return false;
+            throw new NotInBoundsException("Chosen index must be between 0 and " + books.size());
         }
         Book book = books.get(idx);
         UUID uuid = book.getUuid();
