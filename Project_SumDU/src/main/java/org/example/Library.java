@@ -617,7 +617,7 @@ public class Library {
         int idx = inputInt(scanner);
         if (idx < 0 || idx >= books.size()) {
 //            System.out.println("Некоректне значення");
-            throw new NotInBoundsException("Chosen index must be between 0 and " + books.size());
+            throw new NotInBoundsException("Chosen index must be between 0 and " + (books.size()-1));
         }
         Book book = books.get(idx);
         Book newBook = null;
@@ -844,7 +844,7 @@ public class Library {
         if (idx < 0 || idx >= books.size()) {
 //            System.out.println("Некоректне значення");
 //            return false;
-            throw new NotInBoundsException("Chosen index must be between 0 and " + books.size());
+            throw new NotInBoundsException("Chosen index must be between 0 and " + (books.size()-1) );
         }
         Book book = books.get(idx);
         UUID uuid = book.getUuid();
