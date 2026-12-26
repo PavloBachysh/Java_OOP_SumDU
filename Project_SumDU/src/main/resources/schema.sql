@@ -12,3 +12,7 @@ CREATE TABLE IF NOT EXISTS books(
                       num_of_pages smallint
 );
 
+ALTER TABLE books
+ADD COLUMN IF NOT EXISTS UUID UUID
+DEFAULT gen_random_uuid() NOT NULL UNIQUE;
+
