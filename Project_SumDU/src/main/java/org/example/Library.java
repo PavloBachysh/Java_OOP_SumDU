@@ -825,14 +825,14 @@ public class Library {
         System.out.println(sb.toString());
     }
 
-    private boolean update(Book oldBook, Book newBook){
+    public boolean update(Book oldBook, Book newBook) throws InvalidBookException {
         int idx = books.indexOf(oldBook);
 
         if (idx == -1){
-            return false;
+            throw new InvalidBookException("Book to exchange is not in collection");
         }
         if (!oldBook.equals(newBook) && books.contains(newBook)){
-            return false;
+            throw new InvalidBookException("New book is already in collection");
         }
 
         books.set(idx, newBook);
