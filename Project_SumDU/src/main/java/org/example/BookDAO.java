@@ -169,7 +169,7 @@ public class BookDAO {
         return true;
     }
 
-    public ArrayList<Book> findAll(Connection connection) throws SQLException{
+    public ArrayList<Book> findAll(Connection connection) throws SQLException, InvalidBookException {
         ArrayList<Book> res = new ArrayList<Book>();
 
         String sql = "SELECT * FROM books";
@@ -181,12 +181,14 @@ public class BookDAO {
                 res.add(mapData(rs));
             }
 
+        } catch (InvalidBookException e) {
+            throw new InvalidBookException(e.getMessage());
         }
         return res;
 
     }
 
-    public Book findByUuid(UUID uuid) throws SQLException{
+    public Book findByUuid(UUID uuid) throws SQLException, InvalidBookException {
        String sql = "SELECT * FROM books WHERE uuid = ?";
 
        try(PreparedStatement ps = connection.prepareStatement(sql)){
@@ -196,12 +198,14 @@ public class BookDAO {
                if (rs.next()){
                    return mapData(rs);
                }
+           } catch (InvalidBookException e) {
+               throw new InvalidBookException(e.getMessage());
            }
        }
        return null;
     }
 
-    public Book mapData(ResultSet rs) throws SQLException{
+    public Book mapData(ResultSet rs) throws SQLException, InvalidBookException {
         String title = rs.getString("title");
         String author = rs.getString("author");
         int publication_year = rs.getInt("publication_year");

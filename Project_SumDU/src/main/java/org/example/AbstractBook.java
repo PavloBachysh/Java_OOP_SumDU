@@ -22,24 +22,24 @@ public abstract class AbstractBook implements Comparable<AbstractBook>, Identifi
      * @param price - Ціна книги (Не від'ємна)
      * @throws IllegalArgumentException - Якщо заданий аргумент не відповідає умовам
      */
-    public AbstractBook(String title, String author, int publication_year, float price){
+    public AbstractBook(String title, String author, int publication_year, float price) throws InvalidBookException {
         if (title.trim().length() == 0){
-            throw new IllegalArgumentException("Назва книги має містити хоча б 1 символ відмінний від пробілу");
+            throw new InvalidBookException("Назва книги має містити хоча б 1 символ відмінний від пробілу");
         } else {
             this.title = title;
         }
         if (author.length() < 3 || author.length() > 60){
-            throw new IllegalArgumentException("Автор має бути від 3 до 60 літер, ви вказали " + author.length());
+            throw new InvalidBookException("Автор має бути від 3 до 60 літер, ви вказали " + author.length());
         } else {
             this.author = author;
         }
         if (publication_year > 2026){
-            throw new IllegalArgumentException("Книга має бути написана не пізніше ніж в 2026 році, ви вказали " + publication_year);
+            throw new InvalidBookException("Книга має бути написана не пізніше ніж в 2026 році, ви вказали " + publication_year);
         } else {
             this.publication_year = publication_year;
         }
         if (price < 0){
-            throw new IllegalArgumentException("Ціна має бути невід'ємною, ви вказали " + price);
+            throw new InvalidBookException("Ціна має бути невід'ємною, ви вказали " + price);
         } else {
             this.price = price;
         }
@@ -65,30 +65,30 @@ public abstract class AbstractBook implements Comparable<AbstractBook>, Identifi
     public String getType() { return type; }
     public UUID getUuid() {return uuid;}
 
-    public void setTitle(String title){
+    public void setTitle(String title) throws InvalidBookException {
         if (title.trim().length() == 0){
-            throw new IllegalArgumentException("Назва книги має містити хоча б 1 символ відмінний від пробілу");
+            throw new InvalidBookException("Назва книги має містити хоча б 1 символ відмінний від пробілу");
         } else {
             this.title = title;
         }
     }
-    public void setAuthor(String author){
+    public void setAuthor(String author) throws InvalidBookException {
         if (author.length() < 3 || author.length() > 60){
-            throw new IllegalArgumentException("Автор має бути від 3 до 60 літер, ви вказали " + author.length());
+            throw new InvalidBookException("Автор має бути від 3 до 60 літер, ви вказали " + author.length());
         } else {
             this.author = author;
         }
     }
-    public void setPublicationYear(int publication_year){
+    public void setPublicationYear(int publication_year) throws InvalidBookException {
         if (publication_year > 2026){
-            throw new IllegalArgumentException("Книга має бути написана не пізніше ніж в 2026 році, ви вказали " + publication_year);
+            throw new InvalidBookException("Книга має бути написана не пізніше ніж в 2026 році, ви вказали " + publication_year);
         } else {
             this.publication_year = publication_year;
         }
     }
-    public void setPrice(float price){
+    public void setPrice(float price) throws InvalidBookException {
         if (price < 0){
-            throw new IllegalArgumentException("Ціна має бути невід'ємною, ви вказали " + price);
+            throw new InvalidBookException("Ціна має бути невід'ємною, ви вказали " + price);
         } else {
             this.price = price;
         }

@@ -19,7 +19,7 @@ public class BookTest {
      * Метод, що викликається перед кожнім тестом для створення\повернення об'єкту до початкового стану
      */
     @BeforeEach
-    public void prepareTest(){
+    public void prepareTest() throws InvalidBookException {
         book = new Book("MyBook", "Pavlo", 2025, 1000);
     }
 

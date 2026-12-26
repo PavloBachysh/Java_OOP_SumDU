@@ -22,7 +22,11 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         Library lib = new Library("First Library", connection);
         //lib.loadFromJson("books.json");
-        lib.loadFromDB();
+        try{
+            lib.loadFromDB();
+        } catch (InvalidBookException e) {
+            System.out.println(e.getMessage());
+        }
         int command;
         while (true) {
             printMenu();
@@ -45,6 +49,8 @@ public class Main {
                         }
                     } catch (NotInBoundsException e){
                         System.out.println(e.getMessage());
+                    } catch (InvalidBookException e) {
+                        System.out.println(e.getMessage());
                     }
                     break;
                 case 3:
@@ -65,6 +71,8 @@ public class Main {
                             System.out.println("Книгу за цим UUID не знайдено.");
                         }
                     } catch (IllegalArgumentException e){
+                        System.out.println(e.getMessage());
+                    } catch (InvalidBookException e) {
                         System.out.println(e.getMessage());
                     }
                     break;

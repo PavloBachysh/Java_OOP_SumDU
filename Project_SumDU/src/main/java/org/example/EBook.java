@@ -3,11 +3,11 @@ public class EBook extends Book{
     private String link;
     private static int countEB = 0;
 
-    public EBook(String title, String author, int publication_year, float price, String link) {
+    public EBook(String title, String author, int publication_year, float price, String link) throws InvalidBookException {
         super(title, author, publication_year, price);
         if (link.trim().length() < 6
                 || !link.contains(".")){
-            throw new IllegalArgumentException("Це посилання занадто коротке (менше 6 символів) або не містітить '.'");
+            throw new InvalidBookException("Це посилання занадто коротке (менше 6 символів) або не містітить '.'");
         } else{
             this.link = link;
         }
@@ -26,10 +26,10 @@ public class EBook extends Book{
 
     public String getLink() {return link;}
 
-    public void setLink(String link){
+    public void setLink(String link) throws InvalidBookException {
         if (link.trim().length() < 6
         || !link.contains(".")){
-            throw new IllegalArgumentException("Це посилання занадто коротке (менше 6 символів) або не містітить '.'");
+            throw new InvalidBookException("Це посилання занадто коротке (менше 6 символів) або не містітить '.'");
         } else{
             this.link = link;
         }

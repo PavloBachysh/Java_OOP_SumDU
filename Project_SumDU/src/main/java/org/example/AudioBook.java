@@ -6,15 +6,15 @@ public class AudioBook extends Book{
     private boolean isPlaying;
     private static int countAB = 0;
 
-    public AudioBook(String title, String author, int publication_year, float price, int duration, String reader){
+    public AudioBook(String title, String author, int publication_year, float price, int duration, String reader) throws InvalidBookException {
         super(title, author, publication_year, price);
         if (duration < 0){
-            throw new IllegalArgumentException("Тривалість має бути невід'ємною");
+            throw new InvalidBookException("Тривалість має бути невід'ємною");
         } else{
             this.duration = duration;
         }
         if (reader.trim().length() < 3 || reader.trim().length() > 60){
-            throw new IllegalArgumentException("Читач має бути від 3 до 60 літер (без пропусків на початку та в кінці), ви вказали " + reader.trim().length());
+            throw new InvalidBookException("Читач має бути від 3 до 60 літер (без пропусків на початку та в кінці), ви вказали " + reader.trim().length());
         } else {
             this.reader = reader;
         }
@@ -51,17 +51,17 @@ public class AudioBook extends Book{
     }
 
 
-    public void setDuration(int duration){
+    public void setDuration(int duration) throws InvalidBookException {
         if (duration < 0){
-            throw new IllegalArgumentException("Тривалість має бути невід'ємною");
+            throw new InvalidBookException("Тривалість має бути невід'ємною");
         } else{
             this.duration = duration;
         }
     }
 
-    public void setReader(String reader){
+    public void setReader(String reader) throws InvalidBookException {
         if (reader.trim().length() < 3 || reader.trim().length() > 60){
-            throw new IllegalArgumentException("Читач має бути від 3 до 60 літер (без пропусків на початку та в кінці), ви вказали " + reader.trim().length());
+            throw new InvalidBookException("Читач має бути від 3 до 60 літер (без пропусків на початку та в кінці), ви вказали " + reader.trim().length());
         } else {
             this.reader = reader;
         }

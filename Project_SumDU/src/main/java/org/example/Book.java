@@ -15,7 +15,7 @@ public class Book extends AbstractBook{
      * @param price - Ціна книги (Не від'ємна)
      * @throws IllegalArgumentException - Якщо заданий аргумент не відповідає умовам
      */
-    public Book(String title, String author, int publication_year, float price){
+    public Book(String title, String author, int publication_year, float price) throws InvalidBookException {
         super(title, author, publication_year, price);
         this.type = "Book";
     }

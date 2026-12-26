@@ -82,7 +82,8 @@ public class Library {
         try {
             Book newBook = new Book(title, author, publication_year, price);
             return newBook;
-        } catch (IllegalArgumentException e) {
+        } catch (InvalidBookException e) {
+            System.out.println(e.getMessage());
             return null;
         }
     }
@@ -99,7 +100,7 @@ public class Library {
         try{
             EBook newEBook = new EBook(base.getTitle(), base.getAuthor(), base.getPublicationYear(), base.getPrice(), link);
             return newEBook;
-        } catch (IllegalArgumentException e) {
+        } catch (InvalidBookException e) {
             return null;
         }
     }
@@ -120,7 +121,7 @@ public class Library {
         try{
             PaperBook newPaperBook = new PaperBook(base.getTitle(), base.getAuthor(), base.getPublicationYear(), base.getPrice(), num_of_pages);
             return newPaperBook;
-        } catch (IllegalArgumentException e) {
+        } catch (InvalidBookException e) {
             return null;
         }
     }
@@ -144,7 +145,7 @@ public class Library {
         try{
             AudioBook newAudioBook = new AudioBook(base.getTitle(), base.getAuthor(), base.getPublicationYear(), base.getPrice(), duration, reader);
             return newAudioBook;
-        } catch (IllegalArgumentException e) {
+        } catch (InvalidBookException e) {
             return null;
         }
     }
@@ -160,7 +161,7 @@ public class Library {
         try{
             Comics newComics = new Comics(base.getTitle(), base.getAuthor(), base.getPublicationYear(), base.getPrice(), illustrator);
             return newComics;
-        } catch (IllegalArgumentException e) {
+        } catch (InvalidBookException e) {
             return null;
         }
     }
@@ -177,13 +178,17 @@ public class Library {
 
 
 
-    public ArrayList<Book> loadFromDB() throws SQLException {
-        ArrayList<Book> loadedBooks = dao.findAll(con);
-        if (loadedBooks != null){
-            books = loadedBooks;
-            System.out.println("Успішно завантажено з бази даних");
-        } else {
-            System.out.println("В базі даних немає книг");
+    public ArrayList<Book> loadFromDB() throws SQLException, InvalidBookException {
+        try {
+            ArrayList<Book> loadedBooks = dao.findAll(con);
+            if (loadedBooks != null) {
+                books = loadedBooks;
+                System.out.println("Успішно завантажено з бази даних");
+            } else {
+                System.out.println("В базі даних немає книг");
+            }
+        } catch (InvalidBookException e) {
+            throw new InvalidBookException(e.getMessage());
         }
         return books;
     }
@@ -502,11 +507,15 @@ public class Library {
         return result;
     }
 
-    public ArrayList<Book> findBook(UUID uuid) throws SQLException {
+    public ArrayList<Book> findBook(UUID uuid) throws SQLException, InvalidBookException {
         ArrayList<Book> books = new ArrayList<Book>();
-        Book b = dao.findByUuid(uuid);
-        if (b != null){
-            books.add(b);
+        try{
+            Book b = dao.findByUuid(uuid);
+            if (b != null){
+                books.add(b);
+            }
+        } catch (InvalidBookException e) {
+            throw new InvalidBookException(e.getMessage());
         }
         return books;
     }
@@ -612,7 +621,7 @@ public class Library {
 
 
 
-    public boolean updating(Scanner scanner) throws SQLException, NotInBoundsException {
+    public boolean updating(Scanner scanner) throws SQLException, NotInBoundsException, InvalidBookException {
         printBooksWithIdx("Виберіть книгу, яку хочете замінити: ");
         int idx = inputInt(scanner);
         if (idx < 0 || idx >= books.size()) {
@@ -768,12 +777,11 @@ public class Library {
                     newBook = new AudioBook(book.getTitle(), book.getAuthor(), book.getPublicationYear(), book.getPrice(), ab.getDuration(), newStr);
                     break;
             }
-        } catch (Exception e){
-            System.out.println(e.getMessage());
-            return false;
+        } catch (InvalidBookException e) {
+            throw new InvalidBookException(e.getMessage());
         }
         if(newBook == null){
-            return false;
+            throw new InvalidBookException("Book is null");
         }
         if (update(book, newBook)){
            System.out.println("Локальний запис оновлено");

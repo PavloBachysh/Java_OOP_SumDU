@@ -4,10 +4,10 @@ public class Comics extends Book{
     private String illustrator;
     private static int countC = 0;
 
-    public Comics(String title, String author, int publication_year, float price, String illustrator){
+    public Comics(String title, String author, int publication_year, float price, String illustrator) throws InvalidBookException {
         super(title, author, publication_year, price);
         if (illustrator.trim().length() < 3 || illustrator.trim().length() > 60){
-            throw new IllegalArgumentException("Ілюстратор має бути від 3 до 60 літер (без пропусків на початку та в кінці), ви вказали " + illustrator.trim().length());
+            throw new InvalidBookException("Ілюстратор має бути від 3 до 60 літер (без пропусків на початку та в кінці), ви вказали " + illustrator.trim().length());
         } else {
             this.illustrator = illustrator;
         }
@@ -28,9 +28,9 @@ public class Comics extends Book{
         return illustrator;
     }
 
-    public void setIllustrator(String illustrator){
+    public void setIllustrator(String illustrator) throws InvalidBookException {
         if (illustrator.trim().length() < 3 || illustrator.trim().length() > 60){
-            throw new IllegalArgumentException("Ілюстратор має бути від 3 до 60 літер (без пропусків на початку та в кінці), ви вказали " + illustrator.trim().length());
+            throw new InvalidBookException("Ілюстратор має бути від 3 до 60 літер (без пропусків на початку та в кінці), ви вказали " + illustrator.trim().length());
         } else {
             this.illustrator = illustrator;
         }

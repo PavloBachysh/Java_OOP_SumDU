@@ -3,10 +3,10 @@ public class PaperBook extends Book{
     private int num_of_pages;
     private static int countPB = 0;
 
-    public PaperBook(String title, String author, int publication_year, float price, int num_of_pages) {
+    public PaperBook(String title, String author, int publication_year, float price, int num_of_pages) throws InvalidBookException {
         super(title, author, publication_year, price);
         if (num_of_pages < 0){
-            throw new IllegalArgumentException("Кількість сторінок має бути невід'ємною");
+            throw new InvalidBookException("Кількість сторінок має бути невід'ємною");
         } else{
             this.num_of_pages = num_of_pages;
         }
@@ -25,9 +25,9 @@ public class PaperBook extends Book{
 
     public int getNum_of_pages() {return num_of_pages;}
 
-    public void setNum_of_pages(int num_of_pages){
+    public void setNum_of_pages(int num_of_pages) throws InvalidBookException {
         if (num_of_pages < 0){
-            throw new IllegalArgumentException("Кількість сторінок має бути невід'ємною");
+            throw new InvalidBookException("Кількість сторінок має бути невід'ємною");
         } else{
             this.num_of_pages = num_of_pages;
         }
