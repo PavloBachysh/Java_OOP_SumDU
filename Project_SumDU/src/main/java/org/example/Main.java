@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 import java.util.UUID;
+import java.util.logging.Logger;
 
 /**
  * Головнйи клас програми
@@ -44,7 +45,9 @@ public class Main {
                     break;
                 case 2:
                     try {
-                        if(!lib.updating(scanner)){
+                        if(lib.updating(scanner)){
+                            System.out.println("Запис успішно оновлено");
+                        }else{
                             System.out.println("Не вдалось оновити запис");
                         }
                     } catch (NotInBoundsException e){
@@ -55,7 +58,9 @@ public class Main {
                     break;
                 case 3:
                     try{
-                        if (!lib.deleting(scanner)){
+                        if (lib.deleting(scanner)){
+                            System.out.println("Запис видалено");
+                        } else {
                             System.out.println("Не вдалось видалити запис");
                         }
                     } catch (NotInBoundsException e){

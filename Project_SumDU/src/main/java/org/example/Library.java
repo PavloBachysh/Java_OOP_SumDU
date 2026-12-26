@@ -9,9 +9,11 @@ import java.io.IOException;
 import java.lang.reflect.Type;
 import java.sql.*;
 import java.util.*;
+import java.util.logging.Logger;
 
 public class Library {
 
+    Logger logger = Logger.getLogger(Library.class.getName());
     private Connection con;
     private BookDAO dao;
 
@@ -69,6 +71,7 @@ public class Library {
         try {
             publication_year = scanner.nextInt();
         } catch (InputMismatchException e) {
+            logger.warning(e.getMessage());
             scanner.next();
             return null;
         }
@@ -76,6 +79,7 @@ public class Library {
         try {
             price = scanner.nextFloat();
         } catch (InputMismatchException e) {
+            logger.warning(e.getMessage());
             scanner.next();
             return null;
         }
@@ -83,7 +87,7 @@ public class Library {
             Book newBook = new Book(title, author, publication_year, price);
             return newBook;
         } catch (InvalidBookException e) {
-            System.out.println(e.getMessage());
+            logger.warning(e.getMessage());
             return null;
         }
     }
@@ -92,6 +96,7 @@ public class Library {
         Book base = createBook(scanner);
         scanner.nextLine();
         if (base == null){
+            logger.warning("Base book is null");
             return null;
         }
         String link;
@@ -101,6 +106,7 @@ public class Library {
             EBook newEBook = new EBook(base.getTitle(), base.getAuthor(), base.getPublicationYear(), base.getPrice(), link);
             return newEBook;
         } catch (InvalidBookException e) {
+            logger.warning(e.getMessage());
             return null;
         }
     }
@@ -108,6 +114,7 @@ public class Library {
     public PaperBook createPaperBook(Scanner scanner){
         Book base = createBook(scanner);
         if (base == null){
+            logger.warning("Base book is null");
             return null;
         }
         int num_of_pages;
@@ -115,6 +122,7 @@ public class Library {
         try {
             num_of_pages = scanner.nextInt();
         } catch (InputMismatchException e) {
+            logger.warning(e.getMessage());
             scanner.next();
             return null;
         }
@@ -122,6 +130,7 @@ public class Library {
             PaperBook newPaperBook = new PaperBook(base.getTitle(), base.getAuthor(), base.getPublicationYear(), base.getPrice(), num_of_pages);
             return newPaperBook;
         } catch (InvalidBookException e) {
+            logger.warning(e.getMessage());
             return null;
         }
     }
@@ -129,6 +138,7 @@ public class Library {
     public AudioBook createAudioBook(Scanner scanner){
         Book base = createBook(scanner);
         if (base == null){
+            logger.warning("Base book is null");
             return null;
         }
         int duration;
@@ -136,6 +146,7 @@ public class Library {
         try {
             duration = scanner.nextInt();
         } catch (InputMismatchException e) {
+            logger.warning(e.getMessage());
             scanner.next();
             return null;
         }
@@ -146,6 +157,7 @@ public class Library {
             AudioBook newAudioBook = new AudioBook(base.getTitle(), base.getAuthor(), base.getPublicationYear(), base.getPrice(), duration, reader);
             return newAudioBook;
         } catch (InvalidBookException e) {
+            logger.warning(e.getMessage());
             return null;
         }
     }
@@ -153,6 +165,7 @@ public class Library {
     public Comics createComics(Scanner scanner){
         Book base = createBook(scanner);
         if (base == null){
+            logger.warning("Base book is null");
             return null;
         }
         System.out.println("Введіть ілюстратора: ");
@@ -162,6 +175,7 @@ public class Library {
             Comics newComics = new Comics(base.getTitle(), base.getAuthor(), base.getPublicationYear(), base.getPrice(), illustrator);
             return newComics;
         } catch (InvalidBookException e) {
+            logger.warning(e.getMessage());
             return null;
         }
     }
@@ -183,11 +197,12 @@ public class Library {
             ArrayList<Book> loadedBooks = dao.findAll(con);
             if (loadedBooks != null) {
                 books = loadedBooks;
-                System.out.println("Успішно завантажено з бази даних");
+                logger.info("Успішно завантажено з бази даних");
             } else {
                 System.out.println("В базі даних немає книг");
             }
         } catch (InvalidBookException e) {
+            logger.warning(e.getMessage());
             throw new InvalidBookException(e.getMessage());
         }
         return books;
@@ -625,7 +640,6 @@ public class Library {
         printBooksWithIdx("Виберіть книгу, яку хочете замінити: ");
         int idx = inputInt(scanner);
         if (idx < 0 || idx >= books.size()) {
-//            System.out.println("Некоректне значення");
             throw new NotInBoundsException("Chosen index must be between 0 and " + (books.size()-1));
         }
         Book book = books.get(idx);
@@ -651,8 +665,6 @@ public class Library {
                 break;
         }
         if (chosen < 1 || chosen > max){
-//            System.out.println("Некоректне значення");
-//            return false;
             throw new NotInBoundsException("Chosen index must be between 1 and " + max);
         }
         String newStr;
@@ -778,18 +790,19 @@ public class Library {
                     break;
             }
         } catch (InvalidBookException e) {
+            logger.warning(e.getMessage());
             throw new InvalidBookException(e.getMessage());
         }
         if(newBook == null){
             throw new InvalidBookException("Book is null");
         }
         if (update(book, newBook)){
-           System.out.println("Локальний запис оновлено");
+            logger.info("Локальний запис оновлено");
         }else {
             return false;
         }
         if (updateOnDB(book, newBook)){
-            System.out.println("Запис в базі даних оновлено");
+            logger.info("Запис в базі даних оновлено");
         }else {
             return false;
         }
@@ -861,11 +874,11 @@ public class Library {
         String answer = scanner.nextLine();
         if (answer.toLowerCase().equals("y")){
             books.remove(idx);
-            System.out.println("Книгу успішно видалено з локального списку");
+            logger.info("Книгу успішно видалено з локального списку");
             if (!deleteOnDB(uuid)){
                 return false;
             }else {
-                System.out.println("Книгу успішно видалено з бази даних");
+                logger.info("Книгу успішно видалено з бази даних");
             }
         } else{
             return false;
